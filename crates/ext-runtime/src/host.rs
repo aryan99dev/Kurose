@@ -723,7 +723,23 @@ fn extract_stream(episode) { #{ url: "https://cdn.example.com/master.m3u8", snif
     #[test]
     fn missing_capability_is_rejected() {
         let dir = temp_dir("cap");
-        let ext = extension(&dir, "", r#"fn search(q) { [] }"#);
+        // Create a manifest with ONLY search capability (no episodes, details, sources)
+        let manifest_content = r#"{
+            "id": "dev.example.hosttest",
+            "name": "Host test",
+            "version": "1.0.0",
+            "api_version": 1,
+            "entrypoint": "index.rhai",
+            "language": "rhai",
+            "capabilities": ["search"],
+            "base_domain": "example.com"
+        }"#;
+        let manifest_path = dir.join("manifest.json");
+        std::fs::write(&manifest_path, manifest_content).unwrap();
+        let ext = LoadedExtension {
+            manifest: Manifest::parse(&std::fs::read_to_string(&manifest_path).unwrap()).unwrap(),
+            root: dir.to_path_buf(),
+        };
         let host = ExtensionHost::with_defaults().unwrap();
         assert!(matches!(
             host.episodes(&ext, "x"),

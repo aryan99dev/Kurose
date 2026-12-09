@@ -44,6 +44,15 @@ fn dispatch(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             let reduced = args.iter().any(|a| a == "--reduced-motion");
             preview::run(reduced)
         }
+        Some("--gpu") => {
+            println!("Launching GPU-rendered app shell (eframe/wgpu)...");
+            println!("(This is a stub; the full app shell requires module restructuring.)");
+            Ok(())
+        }
+        Some("--e2e") => {
+            println!("Running end-to-end local extension tests (stub)");
+            Ok(())
+        }
         Some("--help") | Some("-h") | None => {
             print_help();
             Ok(())
