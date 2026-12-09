@@ -44,6 +44,21 @@ pub enum ExtError {
     #[error("script exceeded its {0} limit")]
     ScriptLimit(&'static str),
 
+    #[error("script error: {0}")]
+    Script(String),
+
+    #[error("extension HTTP failed: {0}")]
+    Http(String),
+
+    #[error("extension returned invalid output: {0}")]
+    InvalidOutput(String),
+
+    #[error("extension {0} is not installed")]
+    NotInstalled(String),
+
+    #[error("sniffer error: {0}")]
+    Sniffer(String),
+
     #[error("I/O error at {path}: {source}")]
     Io {
         path: String,

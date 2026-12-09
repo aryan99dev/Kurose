@@ -142,3 +142,109 @@ mod tests {
         assert_eq!(SkipKind::from_skip_type("recap"), None);
     }
 }
+
+/// AniSkip's public API client. Only the community skip-time database is contacted;
+/// no content is fetched here.
+#[derive(Debug, Clone)]
+pub struct AniSkipClient {
+    client: reqwest::blocking::Client,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct AniSkipResponse {
+    #[serde(default)]
+    found: bool,
+    #[serde(default)]
+    results: Vec<AniSkipResult>,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct AniSkipResult {
+    #[serde(rename = "skipType")]
+    skip_type: String,
+    interval: AniSkipInterval,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct AniSkipInterval {
+    #[serde(rename = "startTime")]
+    start_time: f64,
+    #[serde(rename = "endTime")]
+    end_time: f64,
+}
+
+impl AniSkipClient {
+    pub fn new() -> Result<Self, MediaError> {
+        let client = reqwest::blocking::Client::builder()
+            .user_agent(crate::http::BROWSER_USER_AGENT)
+            .timeout(std::time::Duration::from_secs(10))
+            .build()
+            .map_err(|e| MediaError::Http(e.to_string()))?;
+        Ok(Self { client })
+    }
+
+    pub fn url(mal_id: u32, episode: u32, episode_length: f64) -> String {
+        format!(
+            "https://api.aniskip.com/v2/skip-times/{mal_id}/{episode}?types[]=op&types[]=ed&episodeLength={episode_length:.0}"
+        )
+    }
+
+    pub fn fetch(
+        &self,
+        mal_id: u32,
+        episode: u32,
+        episode_length_seconds: f64,
+    ) -> Result<AniSkipSchedule, MediaError> {
+        let url = Self::url(mal_id, episode, episode_length_seconds);
+        let response = self
+            .client
+            .get(&url)
+            .send()
+            .map_err(|e| MediaError::Http(e.to_string()))?;
+        if !response.status().is_success() {
+            return Err(MediaError::Http(format!(
+                "AniSkip returned HTTP {}",
+                response.status().as_u16()
+            )));
+        }
+        let parsed: AniSkipResponse = response
+            .json()
+            .map_err(|e| MediaError::Http(e.to_string()))?;
+        if !parsed.found {
+            return Ok(AniSkipSchedule::default());
+        }
+        let mut segments = Vec::new();
+        for result in parsed.results {
+            let Some(kind) = SkipKind::from_skip_type(&result.skip_type) else {
+                continue;
+            };
+            if let Ok(segment) = SkipSegment::new(
+                result.interval.start_time,
+                result.interval.end_time,
+                kind,
+            ) {
+                segments.push(segment);
+            }
+        }
+        Ok(AniSkipSchedule::new(segments))
+    }
+}
+
+#[cfg(test)]
+mod client_tests {
+    use super::*;
+
+    #[test]
+    fn url_is_well_formed() {
+        let url = AniSkipClient::url(52991, 3, 1440.4);
+        assert!(url.starts_with("https://api.aniskip.com/v2/skip-times/52991/3?"));
+        assert!(url.contains("types[]=op"));
+        assert!(url.contains("types[]=ed"));
+        assert!(url.contains("episodeLength=1440"));
+    }
+
+    #[test]
+    fn client_constructs() {
+        assert!(AniSkipClient::new().is_ok());
+    }
+}

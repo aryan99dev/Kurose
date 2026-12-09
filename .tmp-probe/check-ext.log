@@ -1,0 +1,390 @@
+warning: unused workspace dependency `libloading`
+  --> Cargo.toml:32:1
+   |
+32 | libloading = "0.8"
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `libloading`
+warning: unused workspace dependency `quick-xml`
+  --> Cargo.toml:31:1
+   |
+31 | quick-xml = "0.37"
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `quick-xml`
+warning: workspace (manifest) generated 2 warnings
+    Updating crates.io index
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (3 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+warning: spurious network error (2 tries remaining): transfer too slow: failed to transfer more than 10 bytes in 30s (transferred 0 bytes)
+     Locking 13 packages to highest compatible versions
+      Adding webview2-com v0.39.1
+      Adding webview2-com-macros v0.8.1
+      Adding webview2-com-sys v0.39.1
+      Adding windows v0.62.2 (available: v0.101.0)
+      Adding windows-collections v0.3.2
+      Adding windows-core v0.62.2
+      Adding windows-future v0.3.2
+      Adding windows-implement v0.60.2
+      Adding windows-interface v0.59.3
+      Adding windows-numerics v0.3.1
+      Adding windows-result v0.4.1
+      Adding windows-strings v0.5.1
+      Adding windows-threading v0.2.1
+    Checking stable_deref_trait v1.2.1
+    Checking serde_core v1.0.230
+    Checking portable-atomic v1.15.0
+   Compiling phf_shared v0.11.3
+   Compiling getrandom v0.4.4
+    Checking siphasher v1.0.4
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+    Checking windows-result v0.4.1
+    Checking windows-strings v0.5.1
+    Checking new_debug_unreachable v1.0.6
+    Checking flate2 v1.1.11
+    Checking yoke v0.8.4
+    Checking scopeguard v1.2.0
+   Compiling phf_generator v0.11.3
+    Checking mac v0.1.1
+    Checking lock_api v0.4.14
+    Checking zerovec v0.11.9
+    Checking zerotrie v0.2.5
+   Compiling phf_codegen v0.11.3
+   Compiling string_cache_codegen v0.5.4
+   Compiling phf_macros v0.11.3
+    Checking once_cell v1.21.4
+    Checking precomputed-hash v0.1.1
+    Checking compression-codecs v0.4.49
+    Checking futf v0.1.5
+   Compiling thiserror v2.0.21
+    Checking tracing-core v0.1.36
+   Compiling const-random-macro v0.1.18
+    Checking rustls v0.23.48
+    Checking windows-threading v0.2.1
+    Checking utf-8 v0.7.6
+    Checking dtoa v1.0.11
+    Checking tinystr v0.8.5
+    Checking potential_utf v0.1.6
+   Compiling markup5ever v0.14.1
+    Checking async-compression v0.4.54
+    Checking dtoa-short v0.3.5
+    Checking icu_collections v2.4.0
+    Checking tendril v0.4.3
+    Checking windows-core v0.62.2
+   Compiling webview2-com-sys v0.39.1
+    Checking tracing v0.1.44
+    Checking icu_locale_core v2.4.0
+    Checking const-random v0.1.20
+    Checking phf v0.11.3
+   Compiling selectors v0.26.0
+    Checking byteorder v1.5.1
+    Checking servo_arc v0.4.3
+    Checking static_assertions v1.1.0
+    Checking fxhash v0.2.1
+    Checking unicode-width v0.2.3
+    Checking serde v1.0.230
+    Checking icu_provider v2.4.0
+    Checking ahash v0.8.16
+    Checking serde_json v1.0.157
+    Checking smartstring v1.0.1
+    Checking num-traits v0.2.19
+   Compiling webview2-com-macros v0.8.1
+    Checking getopts v0.2.24
+    Checking windows-future v0.3.2
+    Checking windows-collections v0.3.2
+    Checking windows-numerics v0.3.1
+    Checking thin-vec v0.2.21
+    Checking ego-tree v0.10.0
+    Checking icu_properties v2.4.0
+    Checking hashbrown v0.14.5
+    Checking windows-sys v0.59.0
+    Checking zip v2.6.1
+    Checking smallvec v1.16.6
+    Checking serde_urlencoded v0.7.1
+    Checking html-escape v0.2.15
+    Checking tokio-rustls v0.26.6
+    Checking icu_normalizer v2.4.0
+    Checking parking_lot_core v0.9.12
+    Checking hyper v1.13.1
+    Checking cssparser v0.34.0
+    Checking rhai v1.27.0
+    Checking hashlink v0.9.1
+    Checking parking_lot v0.12.5
+    Checking windows v0.62.2
+    Checking rusqlite v0.32.1
+    Checking string_cache v0.8.9
+    Checking idna_adapter v1.2.2
+    Checking hyper-util v0.1.21
+    Checking idna v1.1.0
+    Checking url v2.5.9
+    Checking kurose-core v0.1.0 (C:\Projects\Kurose\crates\core)
+    Checking html5ever v0.29.1
+    Checking tower-http v0.6.11
+    Checking hyper-rustls v0.27.10
+    Checking scraper v0.22.0
+    Checking reqwest v0.12.28
+    Checking kurose-sync v0.1.0 (C:\Projects\Kurose\crates\sync)
+    Checking webview2-com v0.39.1
+    Checking kurose-ext-runtime v0.1.0 (C:\Projects\Kurose\crates\ext-runtime)
+error[E0425]: cannot find function, tuple struct or tuple variant `CreateCoreWebView2EnvironmentWithOptions` in crate `webview2_com`
+   --> crates\ext-runtime\src\sniffer.rs:241:27
+    |
+241 |             webview2_com::CreateCoreWebView2EnvironmentWithOptions(
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `webview2_com`
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+     --> crates\ext-runtime\src\sniffer.rs:194:68
+      |
+  194 | ...                   let uri = pwstr_to_string(&request.Uri()?);
+      |                                                          ^^^-- argument #1 of type `*mut PWSTR` is missing
+      |
+note: method defined here
+     --> C:\Users\aryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\webview2-com-sys-0.39.1\src\bindings.rs:37962:19
+      |
+37962 |     pub unsafe fn Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+      |                   ^^^
+help: provide the argument
+      |
+  194 |                                 let uri = pwstr_to_string(&request.Uri(/* *mut PWSTR */)?);
+      |                                                                        ++++++++++++++++
+
+error[E0308]: `?` operator has incompatible types
+   --> crates\ext-runtime\src\sniffer.rs:194:60
+    |
+194 | ...                   let uri = pwstr_to_string(&request.Uri()?);
+    |                                                  ^^^^^^^^^^^^^^ expected `PWSTR`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `PWSTR`
+
+error[E0599]: no method named `CreateWebResourceRequest` found for struct `ICoreWebView2Environment` in the current scope
+   --> crates\ext-runtime\src\sniffer.rs:219:66
+    |
+219 |                         let request = environment_for_controller.CreateWebResourceRequest(
+    |                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `CreateWebResourceResponse` with a similar name
+    |
+219 -                         let request = environment_for_controller.CreateWebResourceRequest(
+219 +                         let request = environment_for_controller.CreateWebResourceResponse(
+    |
+
+error[E0599]: no method named `cast` found for struct `ICoreWebView2` in the current scope
+   --> crates\ext-runtime\src\sniffer.rs:230:65
+    |
+230 |                         let webview2: ICoreWebView2_2 = webview.cast()?;
+    |                                                                 ^^^^ method not found in `ICoreWebView2`
+    |
+   ::: C:\Users\aryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\interface.rs:92:8
+    |
+ 92 |     fn cast<T: Interface>(&self) -> Result<T> {
+    |        ---- the method is available for `ICoreWebView2` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Interface` which provides `cast` is implemented but not in scope; perhaps you want to import it
+    |
+ 82 +     use windows_core::interface::Interface;
+    |
+
+error[E0609]: no field `0` on type `Result<HWND, windows::windows_core::Error>`
+   --> crates\ext-runtime\src\sniffer.rs:323:25
+    |
+323 |                 if hwnd.0 == 0 {
+    |                         ^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+323 |                 if hwnd.unwrap().0 == 0 {
+    |                         +++++++++
+
+error[E0308]: mismatched types
+    --> crates\ext-runtime\src\sniffer.rs:328:36
+     |
+ 328 |                 let _ = ShowWindow(hwnd, SW_HIDE);
+     |                         ---------- ^^^^ expected `HWND`, found `Result<HWND, Error>`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected struct `HWND`
+                  found enum `Result<HWND, windows::windows_core::Error>`
+note: function defined here
+    --> C:\Users\aryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\UI\WindowsAndMessaging\mod.rs:2342:15
+     |
+2342 | pub unsafe fn ShowWindow(hwnd: super::super::Foundation::HWND, ncmdshow: SHOW_WINDOW_CMD) -> windows_core::BOOL {
+     |               ^^^^^^^^^^
+help: use the `?` operator to extract the `Result<HWND, windows::windows_core::Error>` value, propagating a `Result::Err` value to the caller
+     |
+ 328 |                 let _ = ShowWindow(hwnd?, SW_HIDE);
+     |                                        +
+
+error[E0308]: mismatched types
+   --> crates\ext-runtime\src\sniffer.rs:329:27
+    |
+329 |                 Ok(Self { hwnd, class })
+    |                           ^^^^ expected `HWND`, found `Result<HWND, Error>`
+    |
+    = note: expected struct `HWND`
+                 found enum `Result<HWND, windows::windows_core::Error>`
+help: use the `?` operator to extract the `Result<HWND, windows::windows_core::Error>` value, propagating a `Result::Err` value to the caller
+    |
+329 |                 Ok(Self { hwnd: hwnd?, class })
+    |                               +++++++
+
+warning: unused variable: `base_for_url`
+   --> crates\ext-runtime\src\host.rs:308:13
+    |
+308 |         let base_for_url = base_url.clone();
+    |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_base_for_url`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+error[E0382]: use of moved value: `config`
+   --> crates\ext-runtime\src\sniffer.rs:117:27
+    |
+107 |         let config = config.clone();
+    |             ------ move occurs because `config` has type `SnifferConfig`, which does not implement the `Copy` trait
+108 |         let (tx, rx) = mpsc::channel();
+109 |         let worker = std::thread::spawn(move || {
+    |                                         ------- value moved into closure here
+110 |             let result = run(&page_url, referer.as_deref(), &config, &tx);
+    |                                                              ------ variable moved due to use in closure
+...
+117 |             .recv_timeout(config.timeout + Duration::from_secs(5))
+    |                           ^^^^^^^^^^^^^^ value used here after move
+    |
+help: consider cloning the value before moving it into the closure
+    |
+109 ~         let value = config.clone();
+110 ~         let worker = std::thread::spawn(move || {
+111 ~             let result = run(&page_url, referer.as_deref(), &value, &tx);
+    |
+
+Some errors have detailed explanations: E0061, E0308, E0382, E0425, E0599, E0609.
+For more information about an error, try `rustc --explain E0061`.
+warning: `kurose-ext-runtime` (lib) generated 1 warning
+error: could not compile `kurose-ext-runtime` (lib) due to 9 previous errors; 1 warning emitted
+EXIT=101

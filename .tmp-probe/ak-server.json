@@ -1,0 +1,16 @@
+{
+    "status": 200,
+    "result": {
+        "url": "https:\/\/megaplay.buzz\/stream\/s-2\/107257\/sub?s=bcdn",
+        "skip_data": {
+            "intro": [
+                0,
+                89
+            ],
+            "outro": [
+                1460,
+                1549
+            ]
+        }
+    }
+}

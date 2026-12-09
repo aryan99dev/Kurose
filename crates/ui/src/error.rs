@@ -14,4 +14,7 @@ pub enum UiError {
 
     #[error("motion sample is not finite")]
     NonFinite,
+
+    #[error("no GPU adapter is available")]
+    NoGpuAdapter,
 }

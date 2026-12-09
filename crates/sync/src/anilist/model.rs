@@ -136,6 +136,74 @@ pub struct SearchPage {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ApiListEntry {
+    pub id: u32,
+    pub status: Option<String>,
+    pub score: Option<f32>,
+    pub progress: Option<u32>,
+    pub media: ApiMedia,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ApiListGroup {
+    pub name: String,
+    pub status: Option<String>,
+    #[serde(default)]
+    pub entries: Vec<ApiListEntry>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ApiListCollection {
+    #[serde(default)]
+    pub lists: Vec<ApiListGroup>,
+}
+
+impl ApiListCollection {
+    pub fn into_entries(self) -> Vec<(kurose_core::Media, kurose_core::MediaListEntry)> {
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as i64)
+            .unwrap_or(0);
+        let mut out = Vec::new();
+        for group in self.lists {
+            for entry in group.entries {
+                let media = match entry.media.into_media() {
+                    Ok(media) => media,
+                    Err(_) => continue,
+                };
+                let status = entry
+                    .status
+                    .as_deref()
+                    .and_then(parse_status)
+                    .unwrap_or(ListStatus::Current);
+                let mut list_entry = kurose_core::MediaListEntry::new(media.id, status, now);
+                list_entry.progress = entry.progress.unwrap_or(0);
+                list_entry.score = entry.score.unwrap_or(0.0);
+                list_entry.dirty = false;
+                out.push((media, list_entry));
+            }
+        }
+        out
+    }
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RelationEdge {
+    pub relation_type: Option<String>,
+    pub node: ApiMedia,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct ApiRelations {
+    #[serde(default)]
+    pub edges: Vec<RelationEdge>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
 pub struct SavedEntry {
     pub id: u32,
     pub status: Option<String>,

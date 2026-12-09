@@ -25,4 +25,26 @@ pub enum MediaError {
 
     #[error("download queue is full (limit {0})")]
     QueueFull(u32),
+
+    #[error("libmpv is unavailable: {0}")]
+    MpvUnavailable(String),
+
+    #[error("libmpv {operation} failed ({code}): {message}")]
+    Mpv {
+        operation: &'static str,
+        code: i32,
+        message: String,
+    },
+
+    #[error("EPUB error: {0}")]
+    Epub(String),
+
+    #[error("download I/O error: {0}")]
+    Io(String),
+
+    #[error("download HTTP error: {0}")]
+    Http(String),
+
+    #[error("ffmpeg failed: {0}")]
+    Ffmpeg(String),
 }

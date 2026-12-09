@@ -51,6 +51,55 @@ query Search($search: String, $type: MediaType, $page: Int) {
 }
 "#;
 
+pub const TRENDING: &str = r#"
+query Trending($type: MediaType, $page: Int, $perPage: Int) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo { hasNextPage currentPage }
+    media(type: $type, sort: TRENDING_DESC, isAdult: false) { ...MediaFields }
+  }
+}
+"#;
+
+pub const POPULAR: &str = r#"
+query Popular($type: MediaType, $page: Int, $perPage: Int) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo { hasNextPage currentPage }
+    media(type: $type, sort: POPULARITY_DESC, isAdult: false) { ...MediaFields }
+  }
+}
+"#;
+
+pub const LIST_COLLECTION: &str = r#"
+query ListCollection($userId: Int, $type: MediaType) {
+  MediaListCollection(userId: $userId, type: $type) {
+    lists {
+      name
+      status
+      entries {
+        id
+        status
+        score
+        progress
+        media { ...MediaFields }
+      }
+    }
+  }
+}
+"#;
+
+pub const RELATIONS: &str = r#"
+query Relations($id: Int) {
+  Media(id: $id) {
+    relations {
+      edges {
+        relationType
+        node { ...MediaFields }
+      }
+    }
+  }
+}
+"#;
+
 pub const SAVE_ENTRY: &str = r#"
 mutation SaveEntry($mediaId: Int, $status: MediaListStatus, $score: Float, $progress: Int) {
   SaveMediaListEntry(mediaId: $mediaId, status: $status, score: $score, progress: $progress) {
@@ -94,6 +143,27 @@ pub fn search_variables(search: &str, kind: MediaKind, page: u32) -> Value {
             MediaKind::Manga | MediaKind::Novel => "MANGA",
         },
         "page": page.max(1),
+    })
+}
+
+pub fn browse_variables(kind: MediaKind, page: u32, per_page: u32) -> Value {
+    json!({
+        "type": match kind {
+            MediaKind::Anime => "ANIME",
+            MediaKind::Manga | MediaKind::Novel => "MANGA",
+        },
+        "page": page.max(1),
+        "perPage": per_page.clamp(1, 50),
+    })
+}
+
+pub fn list_collection_variables(user_id: u32, kind: MediaKind) -> Value {
+    json!({
+        "userId": user_id,
+        "type": match kind {
+            MediaKind::Anime => "ANIME",
+            MediaKind::Manga | MediaKind::Novel => "MANGA",
+        },
     })
 }
 

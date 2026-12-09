@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="robots" content="index,follow" />
+    <meta http-equiv="content-language" content="en" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <meta name="csrf-token" content="">
+        <title>Browse Anime | Aniwave</title>
+    <meta name="description" content="Browse Browse Anime on Aniwave. Watch anime online free in HD.">
+    <meta name="theme-color" content="#FFBADE">
+    <meta name="msapplication-navbutton-color" content="#FFBADE">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#FFBADE">
+    
+    <meta name="google-site-verification" content="ga5NITV7E3emHZGKG75d6jeJVENHpfjxktl8oNwyrrQ">
+
+        <link rel="icon" href="https://aniwave.ms/storage/media/2026/11/favicon-96x96.webp" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://aniwave.ms/storage/media/2026/11/favicon-96x96.webp">
+    
+        <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Aniwave">
+    <meta property="og:title" content="Browse Anime | Aniwave">
+    <meta property="og:description" content="Browse Browse Anime on Aniwave. Watch anime online free in HD.">
+    
+        
+    
+    
+    <link rel="preload" as="script" href="https://aniwave.ms/theme/js/vendor.min.js?v=1795625213">
+    <link rel="preload" as="script" href="https://aniwave.ms/theme/js/theme.min.js?v=1795625213">
+
+    
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="https://aniwave.ms/theme/vendor/webfonts/fa-solid-900.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="https://aniwave.ms/theme/vendor/webfonts/poppins/poppins-300-latin.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="https://aniwave.ms/theme/vendor/webfonts/poppins/poppins-500-latin.woff2">
+
+    
+        <link rel="stylesheet" href="https://aniwave.ms/theme/css/app.min.css?v=1795794869">
+    <link rel="stylesheet" href="https://aniwave.ms/theme/css/aniwave-home.css?v=1796742825">
+
+    
+        <link rel="preload" as="style" href="https://aniwave.ms/build/assets/frontend-B41mb78r.css" /><link rel="modulepreload" as="script" href="https://aniwave.ms/build/assets/frontend-B_l5hD9B.js" /><link rel="modulepreload" as="script" href="https://aniwave.ms/build/assets/preload-helper-DNcw_H_s.js" /><link rel="stylesheet" href="https://aniwave.ms/build/assets/frontend-B41mb78r.css" data-navigate-track="reload" /><script type="module" src="https://aniwave.ms/build/assets/frontend-B_l5hD9B.js" data-navigate-track="reload"></script>
+    
+    <script data-cfasync="false">
+        if (window.localStorage.getItem('hianime_logged_in') === '1') {
+            document.documentElement.classList.add('auth-likely', 'is-authed');
+        }
+    </script>
+    <style>
+        .auth-likely #user-slot .header_right-user { visibility: hidden; }
+        /* Cache-identical: the MyZone community tab ships in every copy of the HTML
+           and is revealed by the `is-authed` class auth.js puts on <html>. */
+        html:not(.is-authed) .ai_-tabs .ai_-tab-myzone { display: none; }
+    </style>
+
+    
+    <script data-cfasync="false">
+        if (!window.localStorage.getItem('settings') || !JSON.parse(window.localStorage.getItem('settings')).hasOwnProperty('anime_name')) {
+            let settings = window.localStorage.getItem('settings') ? JSON.parse(window.localStorage.getItem('settings')) : {};
+            settings.anime_name = 'english' === 'japanese' ? 'jp' : 'en';
+            window.localStorage.setItem('settings', JSON.stringify(settings));
+        }
+    </script>
+    <style>
+        :root {
+            --accent-color: #FFBADE;
+            --background-color: #201f31;
+            --background-color-2: #201f31;
+            --tick-bg-color: #b9e7ff;
+        }
+    </style>
+
+        <script async src="https://www.googletagmanager.com/gtm.js?id=G-PC9WTB61XB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script></head>
+
+<body class="aniwave-home aniwave-filter">
+    <div id="sidebar_menu_bg"></div>
+    <nav id="sidebar_menu" role="navigation" aria-label="Mobile menu">
+                <div class="aniwave-menu-layout">
+            <div class="aniwave-menu-categories">
+                <a href="https://aniwave.ms/home">HOME</a>
+                <button type="button" class="aniwave-menu-genre-toggle">GENRE</button>
+                <button type="button" class="aniwave-menu-types-toggle">TYPES</button>
+                <a href="https://aniwave.ms/new-anime">NEWEST</a>
+                <a href="https://aniwave.ms/recently-updated">UPDATED</a>
+                <a href="https://aniwave.ms/ongoing-anime">ONGOING</a>
+                <a href="https://aniwave.ms/recently-added">ADDED</a>
+                <a href="https://aniwave.ms/watch2gather" class="aniwave-menu-mobile-only">WATCH2GETHER</a>
+                <a href="https://aniwave.ms/news" class="aniwave-menu-mobile-only">NEWS</a>
+                <a href="https://aniwave.ms/community/board" class="aniwave-menu-mobile-only">COMMUNITY</a>
+                <a href="https://aniwave.ms/random" class="aniwave-menu-mobile-only">RANDOM</a>
+                <a href="#" data-toggle="modal" data-target="#requestmodal">REQUEST</a>
+            </div>
+            <div class="aniwave-menu-genres">
+                                <a href="https://aniwave.ms/genres/action">Action</a>
+                                <a href="https://aniwave.ms/genres/action-adventure">Action &amp; Adventure</a>
+                                <a href="https://aniwave.ms/genres/adventure">Adventure</a>
+                                <a href="https://aniwave.ms/genres/animation">Animation</a>
+                                <a href="https://aniwave.ms/genres/avant-garde">Avant Garde</a>
+                                <a href="https://aniwave.ms/genres/award-winning">Award Winning</a>
+                                <a href="https://aniwave.ms/genres/boys-love">Boys Love</a>
+                                <a href="https://aniwave.ms/genres/cars">Cars</a>
+                                <a href="https://aniwave.ms/genres/comedy">Comedy</a>
+                                <a href="https://aniwave.ms/genres/dementia">Dementia</a>
+                                <a href="https://aniwave.ms/genres/demons">Demons</a>
+                                <a href="https://aniwave.ms/genres/drama">Drama</a>
+                                <a href="https://aniwave.ms/genres/ecchi">Ecchi</a>
+                                <a href="https://aniwave.ms/genres/erotica">Erotica</a>
+                                <a href="https://aniwave.ms/genres/fantasy">Fantasy</a>
+                                <a href="https://aniwave.ms/genres/game">Game</a>
+                                <a href="https://aniwave.ms/genres/girls-love">Girls Love</a>
+                                <a href="https://aniwave.ms/genres/gourmet">Gourmet</a>
+                                <a href="https://aniwave.ms/genres/harem">Harem</a>
+                                <a href="https://aniwave.ms/genres/hentai">Hentai</a>
+                                <a href="https://aniwave.ms/genres/historical">Historical</a>
+                                <a href="https://aniwave.ms/genres/horror">Horror</a>
+                                <a href="https://aniwave.ms/genres/isekai">Isekai</a>
+                                <a href="https://aniwave.ms/genres/josei">Josei</a>
+                                <a href="https://aniwave.ms/genres/kids">Kids</a>
+                                <a href="https://aniwave.ms/genres/magic">Magic</a>
+                                <a href="https://aniwave.ms/genres/mahou-shoujo">Mahou Shoujo</a>
+                                <a href="https://aniwave.ms/genres/martial-arts">Martial Arts</a>
+                                <a href="https://aniwave.ms/genres/mecha">Mecha</a>
+                                <a href="https://aniwave.ms/genres/military">Military</a>
+                                <a href="https://aniwave.ms/genres/music">Music</a>
+                                <a href="https://aniwave.ms/genres/mystery">Mystery</a>
+                                <a href="https://aniwave.ms/genres/parody">Parody</a>
+                                <a href="https://aniwave.ms/genres/police">Police</a>
+                                <a href="https://aniwave.ms/genres/psychological">Psychological</a>
+                                <a href="https://aniwave.ms/genres/romance">Romance</a>
+                                <a href="https://aniwave.ms/genres/samurai">Samurai</a>
+                                <a href="https://aniwave.ms/genres/school">School</a>
+                                <a href="https://aniwave.ms/genres/sci-fi">Sci-Fi</a>
+                                <a href="https://aniwave.ms/genres/sci-fi-fantasy">Sci-Fi &amp; Fantasy</a>
+                                <a href="https://aniwave.ms/genres/seinen">Seinen</a>
+                                <a href="https://aniwave.ms/genres/shoujo">Shoujo</a>
+                                <a href="https://aniwave.ms/genres/shoujo-ai">Shoujo Ai</a>
+                                <a href="https://aniwave.ms/genres/shounen">Shounen</a>
+                                <a href="https://aniwave.ms/genres/shounen-ai">Shounen Ai</a>
+                                <a href="https://aniwave.ms/genres/slice-of-life">Slice of Life</a>
+                                <a href="https://aniwave.ms/genres/space">Space</a>
+                                <a href="https://aniwave.ms/genres/sports">Sports</a>
+                                <a href="https://aniwave.ms/genres/supernatural">Supernatural</a>
+                                <a href="https://aniwave.ms/genres/super-power">Super Power</a>
+                                <a href="https://aniwave.ms/genres/suspense">Suspense</a>
+                                <a href="https://aniwave.ms/genres/thriller">Thriller</a>
+                                <a href="https://aniwave.ms/genres/unknown">unknown</a>
+                                <a href="https://aniwave.ms/genres/vampire">Vampire</a>
+                            </div>
+            <div class="aniwave-menu-types">
+                <a href="https://aniwave.ms/movie">Movie</a>
+                <a href="https://aniwave.ms/tv">TV Series</a>
+                <a href="https://aniwave.ms/ova">OVA</a>
+                <a href="https://aniwave.ms/ona">ONA</a>
+                <a href="https://aniwave.ms/special">Special</a>
+            </div>
+        </div>
+                <div class="clearfix"></div>
+    </nav>
+    <div id="wrapper">
+        <div id="header" class="header-home" role="banner">
+            <div class="container">
+                <button id="mobile_menu" aria-label="Toggle mobile menu"><i class="fa fa-bars"></i></button>
+                <a href="https://aniwave.ms/home" id="logo" aria-label="Home">
+                                            <img src="https://aniwave.ms/storage/media/2026/11/aniwave.webp" alt="Aniwave">
+                                        <div class="clearfix"></div>
+                </a>
+                <div id="search">
+                    <div class="search-content">
+                        <form action="https://aniwave.ms/search" autocomplete="off">
+                            <input type="text" class="form-control search-input" name="keyword"
+                                placeholder="Search anime..." required aria-label="Search anime" value="frieren">
+                            <button type="submit" class="search-icon" aria-label="Search"><i class="fas fa-search"></i></button>
+                        </form>
+                        <div class="nav search-result-pop" id="search-suggest" style="display: none;">
+                            <div class="loading-relative" id="search-loading" style="display: none;">
+                                <div class="loading">
+                                    <div class="span1"></div>
+                                    <div class="span2"></div>
+                                    <div class="span3"></div>
+                                </div>
+                            </div>
+                            <div class="result" style="display:none;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-group">
+                    <div class="anw-group">
+                        <div class="zrg-title"><span class="top">Join now</span><span class="bottom">Aniwave
+                                Group</span></div>
+                        <div class="zrg-list">
+                            <div class="item"><a href="#" target="_blank"
+                                    class="zr-social-button dc-btn" aria-label="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="item"><a href="#" target="_blank"
+                                    class="zr-social-button tl-btn" aria-label="Telegram"><i class="fab fa-telegram-plane" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="item"><a href="#" target="_blank"
+                                    class="zr-social-button rd-btn" aria-label="Reddit"><i class="fab fa-reddit-alien" aria-hidden="true"></i></a></div>
+                            <div class="item"><a href="#" target="_blank"
+                                    class="zr-social-button tw-btn" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                <div class="header-setting">
+                    <div class="hs-toggles">
+                        <a href="https://aniwave.ms/watch2gather" class="hst-item" data-toggle="tooltip" title="Watch with friends">
+                            <div class="hst-icon"><i class="zicon zicon-20 zicon-live"></i></div>
+                            <div class="name"><span>Watch2gether</span></div>
+                        </a>
+                        <a href="https://aniwave.ms/random" class="hst-item" data-toggle="tooltip"
+                            data-original-title="Watch random anime">
+                            <div class="hst-icon"><i class="fas fa-random"></i></div>
+                            <div class="name"><span>Random</span></div>
+                        </a>
+                        <div class="hst-item" data-toggle="tooltip" title="Select language of anime name to display.">
+                            <div class="select-anime-name toggle-lang"><span class="en">EN</span><span
+                                    class="jp">JP</span></div>
+                            <div class="name"><span>Anime Name</span></div>
+                        </div>
+                        <a href="https://aniwave.ms/news" class="hst-item" data-toggle="tooltip" title="News">
+                            <div class="hst-icon"><i class="fas fa-rss"></i></div>
+                            <div class="name"><span>News</span></div>
+                        </a>
+                        <a href="https://aniwave.ms/community" class="hst-item" data-toggle="tooltip" title="Aniwave Community">
+                            <div class="hst-icon"><i class="fas fa-comments"></i></div>
+                            <div class="name"><span>Community</span></div>
+                        </a>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+
+                <div id="pick_menu">
+                    <div class="pick_menu-ul">
+                        <ul class="ulclear">
+                            <li class="pmu-item pmu-item-home">
+                                <a class="pmu-item-icon" href="https://aniwave.ms/home" title="Home">
+                                    <img src="https://aniwave.ms/theme/images/pick-home.svg" data-toggle="tooltip" data-placement="right"
+                                        title="Home">
+                                </a>
+                            </li>
+                            <li class="pmu-item pmu-item-movies">
+                                <a class="pmu-item-icon" href="https://aniwave.ms/movie" title="Movies">
+                                    <img src="https://aniwave.ms/theme/images/pick-movies.svg" data-toggle="tooltip" data-placement="right"
+                                        title="Movies">
+                                </a>
+                            </li>
+                            <li class="pmu-item pmu-item-show">
+                                <a class="pmu-item-icon" href="https://aniwave.ms/tv" title="TV Series">
+                                    <img src="https://aniwave.ms/theme/images/pick-show.svg" data-toggle="tooltip" data-placement="right"
+                                        title="TV Series">
+                                </a>
+                            </li>
+                            <li class="pmu-item pmu-item-popular">
+                                <a class="pmu-item-icon" href="https://aniwave.ms/most-popular" title="Most Popular">
+                                    <img src="https://aniwave.ms/theme/images/pick-popular.svg" data-toggle="tooltip" data-placement="right"
+                                        title="Most Popular">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="header_right">
+                    
+                    <div id="user-slot">
+                        <div class="header_right-user">
+                            <a href="#modallogin" data-toggle="modal" class="nav-link btn btn-primary text-white">Login</a>
+                        </div>
+                    </div>
+                    
+                    <template id="tpl-notifications">
+                        <div class="hr-notifications dropdown">
+                            <div class="hrn-icon" data-toggle="dropdown" data-noti-bell aria-expanded="false" role="button" aria-label="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <div class="number" data-noti-count style="display:none">0</div>
+                            </div>
+                            <div class="dropdown-menu dropdown-menu-noti">
+                                
+                                <div class="nnl-head">
+                                    <strong>Notifications</strong>
+                                    <div class="fav-tabs mt-2 mb-0">
+                                        <ul class="nav nav-tabs pre-tabs pre-tabs-min">
+                                            <li class="nav-item"><a class="nav-link active" href="javascript:;" data-noti-tab="anime">Anime<span class="noti-tab-badge" data-noti-tab-badge="anime" style="display:none">0</span></a></li>
+                                            <li class="nav-item"><a class="nav-link" href="javascript:;" data-noti-tab="community">Community<span class="noti-tab-badge" data-noti-tab-badge="community" style="display:none">0</span></a></li>
+                                            <li class="nav-item"><a class="nav-link" href="javascript:;" data-noti-tab="system">System<span class="noti-tab-badge" data-noti-tab-badge="system" style="display:none">0</span></a></li>
+                                        </ul>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                                <div class="new-noti-list">
+                                    <div class="nnl-mark">
+                                        <a class="btn btn-xs float-right" href="javascript:;" data-noti-read><i class="fas fa-check-double mr-1"></i>Mark all as read</a>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <div data-noti-items>
+                                        <div class="nnl-item new text-center">Loading…</div>
+                                    </div>
+                                    <a class="nnl-item nnl-more text-center" href="https://aniwave.ms/user/notifications">View all notifications<i class="fas fa-angle-right ml-2"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template id="tpl-user-menu">
+                        <div class="header_right-user logged">
+                            <div class="dropdown">
+                                <div class="btn-user-avatar" data-toggle="dropdown" aria-expanded="true" aria-controls="user_menu">
+                                    <div class="profile-avatar">
+                                        <img data-fill="avatar" data-fallback="https://aniwave.ms/theme/images/no-image.jpg" src="https://aniwave.ms/theme/images/no-image.jpg" alt="">
+                                    </div>
+                                </div>
+                                <div id="user_menu" class="dropdown-menu dropdown-menu-right" x-placement="bottom-end" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(-270px, 30px, 0px);">
+                                    <div class="dropdown-item dropdown-item-user">
+                                        <div class="user-detail">
+                                            <div class="name"><strong data-fill="name"></strong></div>
+                                            <div class="mail" data-fill="email"></div>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <div class="grid-menu">
+                                        <a class="dropdown-item" href="https://aniwave.ms/user/profile"><i class="fas fa-user mr-2"></i>Profile</a>
+                                        <a class="dropdown-item" href="https://aniwave.ms/user/watching"><i class="fas fa-history mr-2"></i>Continue Watching</a>
+                                        <a class="dropdown-item" href="https://aniwave.ms/user/bookmarks"><i class="fas fa-heart mr-2"></i>Watch List</a>
+                                        <a class="dropdown-item" href="https://aniwave.ms/user/import"><i class="fas fa-exchange-alt mr-2"></i>Import/Export</a>
+                                        <a class="dropdown-item" href="https://aniwave.ms/user/settings"><i class="fas fa-cog mr-2"></i>Settings</a>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <a class="dropdown-item text-right text-white" href="#" data-action="logout">Logout<i class="fas fa-arrow-right ml-2 mr-1"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <button type="button" id="mobile_search" aria-label="Toggle search"><i class="fas fa-search"></i></button>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+
+        <div id="main-wrapper" class="layout-page aniwave-filter-page">
+    <div class="aniwave-filter-layout">
+        <main class="aniwave-filter-main">
+            <header class="aniwave-filter-heading">
+                                <h1>Search results for: <span>frieren</span></h1>
+                            </header>
+            <div id="filter-block">
+    <button id="toggle-filter" class="btn btn-radius btn-sm btn-secondary"><i class="fas fa-plus-circle mr-2"></i>Advanced search</button>
+    <div id="cate-filter" class="category_filter">
+        <div class="category_filter-content">
+            <form method="get" action="https://aniwave.ms/browse" id="filter-form">
+                                <input class="aniwave-filter-keyword" type="search" name="keyword" value="frieren" placeholder="Search anime..." aria-label="Search anime">
+                                                                                                        <div class="cfc-min-block cfc-min-block-date">
+                    <div class="ni-head mb-3"><strong>Filter</strong></div>
+                    <div class="cmb-item cmb-type">
+                        <div class="ni-head">Type</div>
+                                                                        <div class="aniwave-filter-dropdown aniwave-filter-type-dropdown">
+                            <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">Type <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                            <div class="aniwave-filter-dropdown-menu">
+                                                                <label><input type="checkbox" name="type[]" value="tv" ><span>TV</span></label>
+                                                                <label><input type="checkbox" name="type[]" value="movie" ><span>Movie</span></label>
+                                                                <label><input type="checkbox" name="type[]" value="ova" ><span>OVA</span></label>
+                                                                <label><input type="checkbox" name="type[]" value="ona" ><span>ONA</span></label>
+                                                                <label><input type="checkbox" name="type[]" value="special" ><span>Special</span></label>
+                                                                <label><input type="checkbox" name="type[]" value="music" ><span>Music</span></label>
+                                                            </div>
+                        </div>
+                                                <div class="clearfix"></div>
+                    </div>
+                                        <div class="cmb-item cmb-country">
+                        <div class="ni-head">Country</div>
+                        <div class="aniwave-filter-dropdown ">
+    <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">
+        <span class="aniwave-filter-dropdown-label" data-placeholder="Country">Country</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="aniwave-filter-dropdown-menu">
+                <label>
+            <input type="checkbox" name="country[]" value="Japan"
+                >
+            <span>Japan</span>
+        </label>
+                <label>
+            <input type="checkbox" name="country[]" value="China"
+                >
+            <span>China</span>
+        </label>
+                <label>
+            <input type="checkbox" name="country[]" value="South Korea"
+                >
+            <span>South Korea</span>
+        </label>
+                <label>
+            <input type="checkbox" name="country[]" value="Taiwan"
+                >
+            <span>Taiwan</span>
+        </label>
+            </div>
+</div>
+                    </div>
+                    <div class="cmb-item cmb-year">
+                        <div class="ni-head">Year</div>
+                                                <div class="aniwave-filter-dropdown aniwave-filter-year-dropdown">
+    <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">
+        <span class="aniwave-filter-dropdown-label" data-placeholder="Year">Year</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="aniwave-filter-dropdown-menu">
+                <label>
+            <input type="checkbox" name="year[]" value="2027"
+                >
+            <span>2027</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2026"
+                >
+            <span>2026</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2025"
+                >
+            <span>2025</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2024"
+                >
+            <span>2024</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2023"
+                >
+            <span>2023</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2022"
+                >
+            <span>2022</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2021"
+                >
+            <span>2021</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2020"
+                >
+            <span>2020</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2019"
+                >
+            <span>2019</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2018"
+                >
+            <span>2018</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2017"
+                >
+            <span>2017</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2016"
+                >
+            <span>2016</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2015"
+                >
+            <span>2015</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2014"
+                >
+            <span>2014</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2013"
+                >
+            <span>2013</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2012"
+                >
+            <span>2012</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2011"
+                >
+            <span>2011</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2010"
+                >
+            <span>2010</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2009"
+                >
+            <span>2009</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2008"
+                >
+            <span>2008</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2007"
+                >
+            <span>2007</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2006"
+                >
+            <span>2006</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2005"
+                >
+            <span>2005</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2004"
+                >
+            <span>2004</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2003"
+                >
+            <span>2003</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2002"
+                >
+            <span>2002</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2001"
+                >
+            <span>2001</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="2000"
+                >
+            <span>2000</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1999"
+                >
+            <span>1999</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1998"
+                >
+            <span>1998</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1997"
+                >
+            <span>1997</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1996"
+                >
+            <span>1996</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1995"
+                >
+            <span>1995</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1994"
+                >
+            <span>1994</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1993"
+                >
+            <span>1993</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1992"
+                >
+            <span>1992</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1991"
+                >
+            <span>1991</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1990"
+                >
+            <span>1990</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1989"
+                >
+            <span>1989</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1988"
+                >
+            <span>1988</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1987"
+                >
+            <span>1987</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1986"
+                >
+            <span>1986</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1985"
+                >
+            <span>1985</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1984"
+                >
+            <span>1984</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1983"
+                >
+            <span>1983</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1982"
+                >
+            <span>1982</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1981"
+                >
+            <span>1981</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1980"
+                >
+            <span>1980</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1979"
+                >
+            <span>1979</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1978"
+                >
+            <span>1978</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1977"
+                >
+            <span>1977</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1976"
+                >
+            <span>1976</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1975"
+                >
+            <span>1975</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1974"
+                >
+            <span>1974</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1973"
+                >
+            <span>1973</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1972"
+                >
+            <span>1972</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1971"
+                >
+            <span>1971</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1970"
+                >
+            <span>1970</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1969"
+                >
+            <span>1969</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1968"
+                >
+            <span>1968</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1967"
+                >
+            <span>1967</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1966"
+                >
+            <span>1966</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1965"
+                >
+            <span>1965</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1964"
+                >
+            <span>1964</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1963"
+                >
+            <span>1963</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1962"
+                >
+            <span>1962</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1961"
+                >
+            <span>1961</span>
+        </label>
+                <label>
+            <input type="checkbox" name="year[]" value="1960"
+                >
+            <span>1960</span>
+        </label>
+            </div>
+</div>
+                    </div>
+                                        <div class="cmb-item cmb-status">
+                        <div class="ni-head">Status</div>
+                                                <div class="aniwave-filter-dropdown ">
+    <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">
+        <span class="aniwave-filter-dropdown-label" data-placeholder="Status">Status</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="aniwave-filter-dropdown-menu">
+                <label>
+            <input type="checkbox" name="status[]" value="completed"
+                >
+            <span>Finished Airing</span>
+        </label>
+                <label>
+            <input type="checkbox" name="status[]" value="releasing"
+                >
+            <span>Currently Airing</span>
+        </label>
+                <label>
+            <input type="checkbox" name="status[]" value="not_yet_aired"
+                >
+            <span>Not yet aired</span>
+        </label>
+            </div>
+</div>
+                                                <div class="clearfix"></div>
+                    </div>
+                    <div class="cmb-item cmb-rating">
+                        <div class="ni-head">Rated</div>
+                                                <div class="aniwave-filter-dropdown ">
+    <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">
+        <span class="aniwave-filter-dropdown-label" data-placeholder="Rating">Rating</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="aniwave-filter-dropdown-menu">
+                <label>
+            <input type="checkbox" name="rating[]" value="g"
+                >
+            <span>G</span>
+        </label>
+                <label>
+            <input type="checkbox" name="rating[]" value="pg"
+                >
+            <span>PG</span>
+        </label>
+                <label>
+            <input type="checkbox" name="rating[]" value="pg_13"
+                >
+            <span>PG-13</span>
+        </label>
+                <label>
+            <input type="checkbox" name="rating[]" value="r_17"
+                >
+            <span>R</span>
+        </label>
+                <label>
+            <input type="checkbox" name="rating[]" value="r_plus"
+                >
+            <span>R+</span>
+        </label>
+                <label>
+            <input type="checkbox" name="rating[]" value="rx"
+                >
+            <span>Rx</span>
+        </label>
+            </div>
+</div>
+                                                <div class="clearfix"></div>
+                    </div>
+                    <div class="cmb-item">
+                        <div class="ni-head">Score</div>
+                        <div class="nl-item">
+                            <div class="nli-select">
+                                <select class="custom-select" name="score">
+                                    <option value="">All</option>
+                                                                        <option value="10" >(10) Masterpiece</option>
+                                                                        <option value="9" >(9) Great</option>
+                                                                        <option value="8" >(8) Very Good</option>
+                                                                        <option value="7" >(7) Good</option>
+                                                                        <option value="6" >(6) Fine</option>
+                                                                        <option value="5" >(5) Average</option>
+                                                                        <option value="4" >(4) Bad</option>
+                                                                        <option value="3" >(3) Very Bad</option>
+                                                                        <option value="2" >(2) Horrible</option>
+                                                                        <option value="1" >(1) Appalling</option>
+                                                                    </select>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="cmb-item cmb-season">
+                        <div class="ni-head">Season</div>
+                                                <div class="aniwave-filter-dropdown ">
+    <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">
+        <span class="aniwave-filter-dropdown-label" data-placeholder="Season">Season</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="aniwave-filter-dropdown-menu">
+                <label>
+            <input type="checkbox" name="season[]" value="spring"
+                >
+            <span>Spring</span>
+        </label>
+                <label>
+            <input type="checkbox" name="season[]" value="summer"
+                >
+            <span>Summer</span>
+        </label>
+                <label>
+            <input type="checkbox" name="season[]" value="fall"
+                >
+            <span>Fall</span>
+        </label>
+                <label>
+            <input type="checkbox" name="season[]" value="winter"
+                >
+            <span>Winter</span>
+        </label>
+            </div>
+</div>
+                                                <div class="clearfix"></div>
+                    </div>
+                    <div class="cmb-item cmb-language">
+                        <div class="ni-head">Language</div>
+                                                <div class="aniwave-filter-dropdown ">
+    <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">
+        <span class="aniwave-filter-dropdown-label" data-placeholder="Language">Language</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="aniwave-filter-dropdown-menu">
+                <label>
+            <input type="checkbox" name="language[]" value="sub"
+                >
+            <span>SUB</span>
+        </label>
+                <label>
+            <input type="checkbox" name="language[]" value="dub"
+                >
+            <span>DUB</span>
+        </label>
+            </div>
+</div>
+                                                <div class="clearfix"></div>
+                    </div>
+                                        <div class="cmb-item cmb-date">
+                        <div class="ni-head">Start Date</div>
+                        <div class="nl-item" style="display:flex;gap:6px;">
+                            <div class="nli-select">
+                                <select class="custom-select" name="sy">
+                                    <option value="">Year</option>
+                                                                        <option value="2027" >2027</option>
+                                                                        <option value="2026" >2026</option>
+                                                                        <option value="2025" >2025</option>
+                                                                        <option value="2024" >2024</option>
+                                                                        <option value="2023" >2023</option>
+                                                                        <option value="2022" >2022</option>
+                                                                        <option value="2021" >2021</option>
+                                                                        <option value="2020" >2020</option>
+                                                                        <option value="2019" >2019</option>
+                                                                        <option value="2018" >2018</option>
+                                                                        <option value="2017" >2017</option>
+                                                                        <option value="2016" >2016</option>
+                                                                        <option value="2015" >2015</option>
+                                                                        <option value="2014" >2014</option>
+                                                                        <option value="2013" >2013</option>
+                                                                        <option value="2012" >2012</option>
+                                                                        <option value="2011" >2011</option>
+                                                                        <option value="2010" >2010</option>
+                                                                        <option value="2009" >2009</option>
+                                                                        <option value="2008" >2008</option>
+                                                                        <option value="2007" >2007</option>
+                                                                        <option value="2006" >2006</option>
+                                                                        <option value="2005" >2005</option>
+                                                                        <option value="2004" >2004</option>
+                                                                        <option value="2003" >2003</option>
+                                                                        <option value="2002" >2002</option>
+                                                                        <option value="2001" >2001</option>
+                                                                        <option value="2000" >2000</option>
+                                                                        <option value="1999" >1999</option>
+                                                                        <option value="1998" >1998</option>
+                                                                        <option value="1997" >1997</option>
+                                                                        <option value="1996" >1996</option>
+                                                                        <option value="1995" >1995</option>
+                                                                        <option value="1994" >1994</option>
+                                                                        <option value="1993" >1993</option>
+                                                                        <option value="1992" >1992</option>
+                                                                        <option value="1991" >1991</option>
+                                                                        <option value="1990" >1990</option>
+                                                                        <option value="1989" >1989</option>
+                                                                        <option value="1988" >1988</option>
+                                                                        <option value="1987" >1987</option>
+                                                                        <option value="1986" >1986</option>
+                                                                        <option value="1985" >1985</option>
+                                                                        <option value="1984" >1984</option>
+                                                                        <option value="1983" >1983</option>
+                                                                        <option value="1982" >1982</option>
+                                                                        <option value="1981" >1981</option>
+                                                                        <option value="1980" >1980</option>
+                                                                        <option value="1979" >1979</option>
+                                                                        <option value="1978" >1978</option>
+                                                                        <option value="1977" >1977</option>
+                                                                        <option value="1976" >1976</option>
+                                                                        <option value="1975" >1975</option>
+                                                                        <option value="1974" >1974</option>
+                                                                        <option value="1973" >1973</option>
+                                                                        <option value="1972" >1972</option>
+                                                                        <option value="1971" >1971</option>
+                                                                        <option value="1970" >1970</option>
+                                                                        <option value="1969" >1969</option>
+                                                                        <option value="1968" >1968</option>
+                                                                        <option value="1967" >1967</option>
+                                                                        <option value="1966" >1966</option>
+                                                                        <option value="1965" >1965</option>
+                                                                        <option value="1964" >1964</option>
+                                                                        <option value="1963" >1963</option>
+                                                                        <option value="1962" >1962</option>
+                                                                        <option value="1961" >1961</option>
+                                                                        <option value="1960" >1960</option>
+                                                                    </select>
+                            </div>
+                            <div class="nli-select">
+                                <select class="custom-select" name="sm">
+                                    <option value="">Month</option>
+                                                                        <option value="1" >Jan</option>
+                                                                        <option value="2" >Feb</option>
+                                                                        <option value="3" >Mar</option>
+                                                                        <option value="4" >Apr</option>
+                                                                        <option value="5" >May</option>
+                                                                        <option value="6" >Jun</option>
+                                                                        <option value="7" >Jul</option>
+                                                                        <option value="8" >Aug</option>
+                                                                        <option value="9" >Sep</option>
+                                                                        <option value="10" >Oct</option>
+                                                                        <option value="11" >Nov</option>
+                                                                        <option value="12" >Dec</option>
+                                                                    </select>
+                            </div>
+                            <div class="nli-select">
+                                <select class="custom-select" name="sd">
+                                    <option value="">Day</option>
+                                                                        <option value="1" >1</option>
+                                                                        <option value="2" >2</option>
+                                                                        <option value="3" >3</option>
+                                                                        <option value="4" >4</option>
+                                                                        <option value="5" >5</option>
+                                                                        <option value="6" >6</option>
+                                                                        <option value="7" >7</option>
+                                                                        <option value="8" >8</option>
+                                                                        <option value="9" >9</option>
+                                                                        <option value="10" >10</option>
+                                                                        <option value="11" >11</option>
+                                                                        <option value="12" >12</option>
+                                                                        <option value="13" >13</option>
+                                                                        <option value="14" >14</option>
+                                                                        <option value="15" >15</option>
+                                                                        <option value="16" >16</option>
+                                                                        <option value="17" >17</option>
+                                                                        <option value="18" >18</option>
+                                                                        <option value="19" >19</option>
+                                                                        <option value="20" >20</option>
+                                                                        <option value="21" >21</option>
+                                                                        <option value="22" >22</option>
+                                                                        <option value="23" >23</option>
+                                                                        <option value="24" >24</option>
+                                                                        <option value="25" >25</option>
+                                                                        <option value="26" >26</option>
+                                                                        <option value="27" >27</option>
+                                                                        <option value="28" >28</option>
+                                                                        <option value="29" >29</option>
+                                                                        <option value="30" >30</option>
+                                                                        <option value="31" >31</option>
+                                                                    </select>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="cmb-item cmb-date">
+                        <div class="ni-head">End Date</div>
+                        <div class="nl-item" style="display:flex;gap:6px;">
+                            <div class="nli-select">
+                                <select class="custom-select" name="ey">
+                                    <option value="">Year</option>
+                                                                        <option value="2027" >2027</option>
+                                                                        <option value="2026" >2026</option>
+                                                                        <option value="2025" >2025</option>
+                                                                        <option value="2024" >2024</option>
+                                                                        <option value="2023" >2023</option>
+                                                                        <option value="2022" >2022</option>
+                                                                        <option value="2021" >2021</option>
+                                                                        <option value="2020" >2020</option>
+                                                                        <option value="2019" >2019</option>
+                                                                        <option value="2018" >2018</option>
+                                                                        <option value="2017" >2017</option>
+                                                                        <option value="2016" >2016</option>
+                                                                        <option value="2015" >2015</option>
+                                                                        <option value="2014" >2014</option>
+                                                                        <option value="2013" >2013</option>
+                                                                        <option value="2012" >2012</option>
+                                                                        <option value="2011" >2011</option>
+                                                                        <option value="2010" >2010</option>
+                                                                        <option value="2009" >2009</option>
+                                                                        <option value="2008" >2008</option>
+                                                                        <option value="2007" >2007</option>
+                                                                        <option value="2006" >2006</option>
+                                                                        <option value="2005" >2005</option>
+                                                                        <option value="2004" >2004</option>
+                                                                        <option value="2003" >2003</option>
+                                                                        <option value="2002" >2002</option>
+                                                                        <option value="2001" >2001</option>
+                                                                        <option value="2000" >2000</option>
+                                                                        <option value="1999" >1999</option>
+                                                                        <option value="1998" >1998</option>
+                                                                        <option value="1997" >1997</option>
+                                                                        <option value="1996" >1996</option>
+                                                                        <option value="1995" >1995</option>
+                                                                        <option value="1994" >1994</option>
+                                                                        <option value="1993" >1993</option>
+                                                                        <option value="1992" >1992</option>
+                                                                        <option value="1991" >1991</option>
+                                                                        <option value="1990" >1990</option>
+                                                                        <option value="1989" >1989</option>
+                                                                        <option value="1988" >1988</option>
+                                                                        <option value="1987" >1987</option>
+                                                                        <option value="1986" >1986</option>
+                                                                        <option value="1985" >1985</option>
+                                                                        <option value="1984" >1984</option>
+                                                                        <option value="1983" >1983</option>
+                                                                        <option value="1982" >1982</option>
+                                                                        <option value="1981" >1981</option>
+                                                                        <option value="1980" >1980</option>
+                                                                        <option value="1979" >1979</option>
+                                                                        <option value="1978" >1978</option>
+                                                                        <option value="1977" >1977</option>
+                                                                        <option value="1976" >1976</option>
+                                                                        <option value="1975" >1975</option>
+                                                                        <option value="1974" >1974</option>
+                                                                        <option value="1973" >1973</option>
+                                                                        <option value="1972" >1972</option>
+                                                                        <option value="1971" >1971</option>
+                                                                        <option value="1970" >1970</option>
+                                                                        <option value="1969" >1969</option>
+                                                                        <option value="1968" >1968</option>
+                                                                        <option value="1967" >1967</option>
+                                                                        <option value="1966" >1966</option>
+                                                                        <option value="1965" >1965</option>
+                                                                        <option value="1964" >1964</option>
+                                                                        <option value="1963" >1963</option>
+                                                                        <option value="1962" >1962</option>
+                                                                        <option value="1961" >1961</option>
+                                                                        <option value="1960" >1960</option>
+                                                                    </select>
+                            </div>
+                            <div class="nli-select">
+                                <select class="custom-select" name="em">
+                                    <option value="">Month</option>
+                                                                        <option value="1" >Jan</option>
+                                                                        <option value="2" >Feb</option>
+                                                                        <option value="3" >Mar</option>
+                                                                        <option value="4" >Apr</option>
+                                                                        <option value="5" >May</option>
+                                                                        <option value="6" >Jun</option>
+                                                                        <option value="7" >Jul</option>
+                                                                        <option value="8" >Aug</option>
+                                                                        <option value="9" >Sep</option>
+                                                                        <option value="10" >Oct</option>
+                                                                        <option value="11" >Nov</option>
+                                                                        <option value="12" >Dec</option>
+                                                                    </select>
+                            </div>
+                            <div class="nli-select">
+                                <select class="custom-select" name="ed">
+                                    <option value="">Day</option>
+                                                                        <option value="1" >1</option>
+                                                                        <option value="2" >2</option>
+                                                                        <option value="3" >3</option>
+                                                                        <option value="4" >4</option>
+                                                                        <option value="5" >5</option>
+                                                                        <option value="6" >6</option>
+                                                                        <option value="7" >7</option>
+                                                                        <option value="8" >8</option>
+                                                                        <option value="9" >9</option>
+                                                                        <option value="10" >10</option>
+                                                                        <option value="11" >11</option>
+                                                                        <option value="12" >12</option>
+                                                                        <option value="13" >13</option>
+                                                                        <option value="14" >14</option>
+                                                                        <option value="15" >15</option>
+                                                                        <option value="16" >16</option>
+                                                                        <option value="17" >17</option>
+                                                                        <option value="18" >18</option>
+                                                                        <option value="19" >19</option>
+                                                                        <option value="20" >20</option>
+                                                                        <option value="21" >21</option>
+                                                                        <option value="22" >22</option>
+                                                                        <option value="23" >23</option>
+                                                                        <option value="24" >24</option>
+                                                                        <option value="25" >25</option>
+                                                                        <option value="26" >26</option>
+                                                                        <option value="27" >27</option>
+                                                                        <option value="28" >28</option>
+                                                                        <option value="29" >29</option>
+                                                                        <option value="30" >30</option>
+                                                                        <option value="31" >31</option>
+                                                                    </select>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="cmb-item cmb-sort">
+                        <div class="ni-head">Sort</div>
+                                                <div class="aniwave-filter-dropdown ">
+    <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false">
+        <span class="aniwave-filter-dropdown-label" data-placeholder="Recently updated">Recently Updated</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="aniwave-filter-dropdown-menu">
+                <label>
+            <input type="radio" name="sort" value="updated_date"
+                checked>
+            <span>Recently Updated</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="added_date"
+                >
+            <span>Recently Added</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="release_date"
+                >
+            <span>Released Date</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="trending"
+                >
+            <span>Trending</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="title_az"
+                >
+            <span>Name A-Z</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="avg_score"
+                >
+            <span>Score</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="mal_score"
+                >
+            <span>MAL Score</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="most_viewed"
+                >
+            <span>Most Watched</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="most_followed"
+                >
+            <span>Most Followed</span>
+        </label>
+                <label>
+            <input type="radio" name="sort" value="episode_count"
+                >
+            <span>Number of Episodes</span>
+        </label>
+            </div>
+</div>
+                                                <div class="clearfix"></div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                                <div class="cmb-item aniwave-filter-genre">
+                    <div class="ni-head">Genre</div>
+                                        <div class="aniwave-filter-dropdown aniwave-filter-genre-dropdown">
+                        <button type="button" class="aniwave-filter-dropdown-toggle" aria-expanded="false"><span class="aniwave-filter-dropdown-label" data-placeholder="Genre">Genre</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="aniwave-filter-dropdown-menu">
+                                                        <label><input type="checkbox" name="genre[]" value="action" ><span>Action</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="action-adventure" ><span>Action &amp; Adventure</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="adventure" ><span>Adventure</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="animation" ><span>Animation</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="avant-garde" ><span>Avant Garde</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="award-winning" ><span>Award Winning</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="boys-love" ><span>Boys Love</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="cars" ><span>Cars</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="comedy" ><span>Comedy</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="dementia" ><span>Dementia</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="demons" ><span>Demons</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="drama" ><span>Drama</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="ecchi" ><span>Ecchi</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="erotica" ><span>Erotica</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="fantasy" ><span>Fantasy</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="game" ><span>Game</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="girls-love" ><span>Girls Love</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="gourmet" ><span>Gourmet</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="harem" ><span>Harem</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="hentai" ><span>Hentai</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="historical" ><span>Historical</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="horror" ><span>Horror</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="isekai" ><span>Isekai</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="josei" ><span>Josei</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="kids" ><span>Kids</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="magic" ><span>Magic</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="mahou-shoujo" ><span>Mahou Shoujo</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="martial-arts" ><span>Martial Arts</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="mecha" ><span>Mecha</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="military" ><span>Military</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="music" ><span>Music</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="mystery" ><span>Mystery</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="parody" ><span>Parody</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="police" ><span>Police</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="psychological" ><span>Psychological</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="romance" ><span>Romance</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="samurai" ><span>Samurai</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="school" ><span>School</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="sci-fi" ><span>Sci-Fi</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="sci-fi-fantasy" ><span>Sci-Fi &amp; Fantasy</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="seinen" ><span>Seinen</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="shoujo" ><span>Shoujo</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="shoujo-ai" ><span>Shoujo Ai</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="shounen" ><span>Shounen</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="shounen-ai" ><span>Shounen Ai</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="slice-of-life" ><span>Slice of Life</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="space" ><span>Space</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="sports" ><span>Sports</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="supernatural" ><span>Supernatural</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="super-power" ><span>Super Power</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="suspense" ><span>Suspense</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="thriller" ><span>Thriller</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="unknown" ><span>unknown</span></label>
+                                                        <label><input type="checkbox" name="genre[]" value="vampire" ><span>Vampire</span></label>
+                                                    </div>
+                    </div>
+                </div>
+                                <div class="clearfix"></div>
+                <div class="cfc-button mt-4">
+                    <button class="btn btn-primary" type="button" onclick="hiSubmitFilter()"><i class="fas fa-filter" aria-hidden="true"></i> <strong>Filter</strong></button>
+                    <div class="clearfix"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+            <section class="aniwave-filter-results">
+                <div class="aniwave-filter-results-heading">
+                    <h2>Search results for: frieren</h2>
+                    <span>4 Items</span>
+                </div>
+                                <div class="aniwave-home-cards aniwave-filter-cards">
+                                        <div class="flw-item ">
+    <div class="film-poster">
+                <div class="tick ltr">
+                        <div class="tick-item tick-sub"><span class="aniwave-tick-content"><img class="aniwave-cc-icon" src="https://aniwave.ms/theme/images/icon-sub2.svg?v=1793399602" alt="">23</span></div>
+                                                        </div>
+        
+        <img src="https://cdn.anipixcdn.co/thumbnail/44119006254708ef096f25a96700dfb1.jpg"
+            class="film-poster-img"
+            alt="Sousou no Frieren - Marumaru no Mahou (Mini Anime)"
+            onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            decoding="async">
+        <a href="https://aniwave.ms/watch/sousou-no-frieren-marumaru-no-mahou-mini-anime-3241"
+            class="film-poster-ahref item-qtip"
+            title="Sousou no Frieren - Marumaru no Mahou (Mini Anime)"
+            aria-label="Watch Sousou no Frieren - Marumaru no Mahou (Mini Anime)"
+            data-id="3241">
+            <i class="fas fa-play" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/sousou-no-frieren-marumaru-no-mahou-mini-anime-3241"
+                title="Sousou no Frieren - Marumaru no Mahou (Mini Anime)"
+                class="dynamic-name"
+                data-jname="Sousou no Frieren: no Mahou">
+                Sousou no Frieren - Marumaru no Mahou (Mini Anime)
+            </a>
+        </h3>
+                <div class="fd-infor">
+            <span class="fdi-item">ONA</span>
+                        <span class="dot"></span>
+            <span class="fdi-item fdi-duration">1m</span>
+                    </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+                                        <div class="flw-item ">
+    <div class="film-poster">
+                <div class="tick ltr">
+                                                        </div>
+        
+        <img src="https://cdn.anipixcdn.co/thumbnail/e59b1539af537df08cda125367ea0ab6.jpg"
+            class="film-poster-img"
+            alt="Sousou no Frieren 3rd Season"
+            onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            decoding="async">
+        <a href="https://aniwave.ms/watch/sousou-no-frieren-3rd-637"
+            class="film-poster-ahref item-qtip"
+            title="Sousou no Frieren 3rd Season"
+            aria-label="Watch Sousou no Frieren 3rd Season"
+            data-id="637">
+            <i class="fas fa-play" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/sousou-no-frieren-3rd-637"
+                title="Sousou no Frieren 3rd Season"
+                class="dynamic-name"
+                data-jname="Sousou no Frieren 3rd Season">
+                Sousou no Frieren 3rd Season
+            </a>
+        </h3>
+                <div class="fd-infor">
+            <span class="fdi-item">TV (? eps)</span>
+                        <span class="dot"></span>
+            <span class="fdi-item fdi-duration">Oct 1, 2027</span>
+                    </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+                                        <div class="flw-item ">
+    <div class="film-poster">
+                <div class="tick ltr">
+                        <div class="tick-item tick-sub"><span class="aniwave-tick-content"><img class="aniwave-cc-icon" src="https://aniwave.ms/theme/images/icon-sub2.svg?v=1793399602" alt="">28</span></div>
+                                    <div class="tick-item tick-dub"><span class="aniwave-tick-content"><i class="fas fa-microphone mr-1"></i>28</span></div>
+                                    <div class="tick-item tick-eps"><span class="aniwave-tick-content">28</span></div>
+                                </div>
+        
+        <img src="https://cdn.anipixcdn.co/thumbnail/bb6d2babd7797d94d8f4a8600bc9b44e.jpg"
+            class="film-poster-img"
+            alt="Frieren: Beyond Journey&#039;s End"
+            onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            decoding="async">
+        <a href="https://aniwave.ms/watch/frieren-beyond-journey-s-end-3070"
+            class="film-poster-ahref item-qtip"
+            title="Frieren: Beyond Journey&#039;s End"
+            aria-label="Watch Frieren: Beyond Journey&#039;s End"
+            data-id="3070">
+            <i class="fas fa-play" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/frieren-beyond-journey-s-end-3070"
+                title="Frieren: Beyond Journey&#039;s End"
+                class="dynamic-name"
+                data-jname="Sousou no Frieren">
+                Frieren: Beyond Journey&#039;s End
+            </a>
+        </h3>
+                <div class="fd-infor">
+            <span class="fdi-item">TV</span>
+                        <span class="dot"></span>
+            <span class="fdi-item fdi-duration">25m</span>
+                    </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+                                        <div class="flw-item ">
+    <div class="film-poster">
+                <div class="tick ltr">
+                        <div class="tick-item tick-sub"><span class="aniwave-tick-content"><img class="aniwave-cc-icon" src="https://aniwave.ms/theme/images/icon-sub2.svg?v=1793399602" alt="">10</span></div>
+                                    <div class="tick-item tick-dub"><span class="aniwave-tick-content"><i class="fas fa-microphone mr-1"></i>10</span></div>
+                                    <div class="tick-item tick-eps"><span class="aniwave-tick-content">10</span></div>
+                                </div>
+        
+        <img src="https://cdn.anipixcdn.co/thumbnail/806c0bf65a5cc8e89564ac7391bb3f76.jpg"
+            class="film-poster-img"
+            alt="Frieren: Beyond Journey&#039;s End Season 2"
+            onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            decoding="async">
+        <a href="https://aniwave.ms/watch/frieren-beyond-journey-s-end-season-2-1046"
+            class="film-poster-ahref item-qtip"
+            title="Frieren: Beyond Journey&#039;s End Season 2"
+            aria-label="Watch Frieren: Beyond Journey&#039;s End Season 2"
+            data-id="1046">
+            <i class="fas fa-play" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/frieren-beyond-journey-s-end-season-2-1046"
+                title="Frieren: Beyond Journey&#039;s End Season 2"
+                class="dynamic-name"
+                data-jname="Sousou no Frieren 2nd Season">
+                Frieren: Beyond Journey&#039;s End Season 2
+            </a>
+        </h3>
+                <div class="fd-infor">
+            <span class="fdi-item">TV</span>
+                        <span class="dot"></span>
+            <span class="fdi-item fdi-duration">24m</span>
+                    </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+                                    </div>
+                                            </section>
+        </main>
+        <aside class="aniwave-filter-sidebar">
+            <h2>Top rated anime</h2>
+            <p>Based on your filters</p>
+            <ul class="aniwave-filter-top-list">
+                                <li>
+    <div class="film-poster item-qtip" data-id="426">
+        <img src="https://cdn.anipixcdn.co/thumbnail/4c778b6324a382693bf5ca3340f4505f.jpg" class="film-poster-img" alt="The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life-426" title="The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life" class="dynamic-name" data-jname="Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni &quot;Kyouka Point&quot; wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?">The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-426">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="426"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="426"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="426"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="426"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="426"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="454">
+        <img src="https://cdn.anipixcdn.co/thumbnail/d6fc82da38d7cfe2684e9db6265b295d.jpg" class="film-poster-img" alt="Overgeared" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/overgeared-454" title="Overgeared" class="dynamic-name" data-jname="Tempal: Item no Chikara">Overgeared</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-454">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="454"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="454"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="454"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="454"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="454"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="7779">
+        <img src="https://cdn.anipixcdn.co/thumbnail/f899139df5e1059396431415e770c6dd.jpg" class="film-poster-img" alt="One Piece" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/one-piece-7779" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>1999</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-7779">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="7779"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="7779"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="7779"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="7779"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="7779"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="640">
+        <img src="https://cdn.anipixcdn.co/thumbnail/e7093313bd18aab07f36fbb18a54fdf7.jpg" class="film-poster-img" alt="Black Clover Season 2" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/black-clover-season-2-640" title="Black Clover Season 2" class="dynamic-name" data-jname="Black Clover 2nd Season">Black Clover Season 2</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-640">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="640"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="640"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="640"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="640"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="640"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="432">
+        <img src="https://cdn.anipixcdn.co/thumbnail/6f97bd031372be8c00d3d9e1fde8d0c0.jpg" class="film-poster-img" alt="Nia Liston: The Merciless Maiden" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/nia-liston-the-merciless-maiden-432" title="Nia Liston: The Merciless Maiden" class="dynamic-name" data-jname="Kyouran Reijou Nia Liston: Byoujaku Reijou ni Tensei shita Kamigoroshi no Bujin no Karei Naru Musouroku">Nia Liston: The Merciless Maiden</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-432">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="432"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="432"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="432"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="432"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="432"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="410">
+        <img src="https://cdn.anipixcdn.co/thumbnail/83fedd9f4ba7ba74e4774b0ab142b915.jpg" class="film-poster-img" alt="Full Clearing Another World under a Goddess with Zero Believers" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/full-clearing-another-world-under-a-goddess-with-zero-believers-410" title="Full Clearing Another World under a Goddess with Zero Believers" class="dynamic-name" data-jname="Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku">Full Clearing Another World under a Goddess with Zero Believers</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-410">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="410"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="410"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="410"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="410"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="410"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="374">
+        <img src="https://cdn.anipixcdn.co/thumbnail/64aa9721797bd66f76fe695f4730e8b1.jpg" class="film-poster-img" alt="The Lonely Snow Widow and the Cursed Ring" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/the-lonely-snow-widow-and-the-cursed-ring-374" title="The Lonely Snow Widow and the Cursed Ring" class="dynamic-name" data-jname="Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa">The Lonely Snow Widow and the Cursed Ring</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>ONA</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-374">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="374"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="374"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="374"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="374"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="374"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="411">
+        <img src="https://cdn.anipixcdn.co/thumbnail/4213e1e10e0dac150c03d344ac3bd930.jpg" class="film-poster-img" alt="So What&#039;s Wrong with Getting Reborn as a Goblin?" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/so-what-s-wrong-with-getting-reborn-as-a-goblin-411" title="So What&#039;s Wrong with Getting Reborn as a Goblin?" class="dynamic-name" data-jname="Tensei Goblin dakedo Shitsumon Aru?">So What&#039;s Wrong with Getting Reborn as a Goblin?</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-411">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="411"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="411"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="411"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="411"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="411"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="702">
+        <img src="https://cdn.anipixcdn.co/thumbnail/1ce84848303b6bbe72fd5e3a2855c764.jpg" class="film-poster-img" alt="The Classroom of a Black Cat and a Witch" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/the-classroom-of-a-black-cat-and-a-witch-702" title="The Classroom of a Black Cat and a Witch" class="dynamic-name" data-jname="Kuroneko to Majo no Kyoushitsu">The Classroom of a Black Cat and a Witch</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2026</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-702">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="702"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="702"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="702"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="702"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="702"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                                <li>
+    <div class="film-poster item-qtip" data-id="9555">
+        <img src="https://cdn.anipixcdn.co/thumbnail/9e24b9f36a7b319c2f27ef6369d11c15.jpg" class="film-poster-img" alt="Diamond Daydreams" onerror="this.onerror=null;this.src='https://aniwave.ms/theme/images/aniwave-placeholder.svg'" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+    </div>
+    <div class="film-detail">
+        <h3 class="film-name">
+            <a href="https://aniwave.ms/watch/diamond-daydreams-9555" title="Diamond Daydreams" class="dynamic-name" data-jname="Kita e.: Diamond Dust Drops">Diamond Daydreams</a>
+        </h3>
+        <div class="fd-infor mt-2">
+                        <div class="aniwave-sidebar-meta">
+                                <span>TV</span>
+                <span class="dot"></span><span>2004</span>            </div>
+                    </div>
+    </div>
+    <div class="film-fav" id="wl-list-9555">
+    <a data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="film-fav-toggle"><i class="fas fa-plus"></i></a>
+    <div class="dropdown-menu dropdown-menu-model dropdown-menu-normal" aria-labelledby="ssc-list">
+                <a class="wl-item dropdown-item"
+            data-type="1"
+            data-animeid="9555"
+                        href="javascript:;">Watching</a>
+                <a class="wl-item dropdown-item"
+            data-type="2"
+            data-animeid="9555"
+                        href="javascript:;">On-Hold</a>
+                <a class="wl-item dropdown-item"
+            data-type="3"
+            data-animeid="9555"
+                        href="javascript:;">Plan to Watch</a>
+                <a class="wl-item dropdown-item"
+            data-type="4"
+            data-animeid="9555"
+                        href="javascript:;">Dropped</a>
+                <a class="wl-item dropdown-item"
+            data-type="5"
+            data-animeid="9555"
+                        href="javascript:;">Completed</a>
+                    </div>
+</div>
+    <div class="clearfix"></div>
+</li>
+                            </ul>
+        </aside>
+    </div>
+</div>
+
+        <div class="container">
+                    </div>
+
+        <footer id="footer" role="contentinfo">
+            <div id="footer-about">
+                <div class="container">
+                    <div class="footer-top">
+                        <a href="https://aniwave.ms" class="footer-logo">
+                            <img src="https://aniwave.ms/storage/media/2026/11/aniwave.webp" alt="Aniwave">
+                            <div class="clearfix"></div>
+                        </a>
+                        <div class="footer-joingroup">
+                            <div class="anw-group">
+                                <div class="zrg-title"><span class="top">Join now</span><span class="bottom">Aniwave
+                                        Group</span>
+                                </div>
+                                <div class="zrg-list">
+                                    <div class="item"><a href="#" target="_blank"
+                                            class="zr-social-button dc-btn" aria-label="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+                                    </div>
+                                    <div class="item"><a href="#" target="_blank"
+                                            class="zr-social-button tl-btn" aria-label="Telegram"><i class="fab fa-telegram-plane" aria-hidden="true"></i></a>
+                                    </div>
+                                    <div class="item"><a href="#" target="_blank"
+                                            class="zr-social-button rd-btn" aria-label="Reddit"><i class="fab fa-reddit-alien" aria-hidden="true"></i></a>
+                                    </div>
+                                    <div class="item"><a href="#" target="_blank"
+                                            class="zr-social-button tw-btn" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="footer-az">
+                        <div class="block mb-3">
+                            <span class="ftaz">A-Z LIST</span><span class="size-s">Searching anime order by alphabet
+                                name A to Z.</span>
+                        </div>
+                        <ul class="ulclear az-list">
+                            <li><a href="https://aniwave.ms/az-list/all">All</a></li>
+                            <li><a href="https://aniwave.ms/az-list/0-9">0-9</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/a">A</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/b">B</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/c">C</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/d">D</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/e">E</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/f">F</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/g">G</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/h">H</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/i">I</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/j">J</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/k">K</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/l">L</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/m">M</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/n">N</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/o">O</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/p">P</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/q">Q</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/r">R</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/s">S</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/t">T</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/u">U</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/v">V</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/w">W</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/x">X</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/y">Y</a></li>
+                                                        <li><a href="https://aniwave.ms/az-list/z">Z</a></li>
+                                                    </ul>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="footer-links">
+                        <ul class="ulclear">
+                            <li><a href="https://aniwave.ms/terms">Terms of service</a></li>
+                            <li><a href="https://aniwave.ms/dmca">DMCA</a></li>
+                            <li><a href="https://aniwave.ms/guides">Guides</a></li>
+                            <li><a href="https://aniwave.ms/app">Android App</a></li>
+                            <li><a href="https://aniwave.ms/contact">Contact</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#requestmodal">Request</a></li>
+                        </ul>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="about-text">
+                        Aniwave does not store any files on our server, we only linked to the media which is hosted on
+                        3rd party
+                        services.
+                    </div>
+                    <p class="copyright">© Aniwave. All rights reserved.</p>
+                    <!-- otakuthemes.com -->
+                </div>
+            </div>
+    </div>
+    <div class="modal fade premodal" style="position:fixed;opacity:0px" id="actionModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true"></div>
+    <div id="totop"><i class="fas fa-chevron-up"></i></div>
+
+    </div>
+    <div id="mask-overlay"></div>
+
+    
+    <div class="modal fade premodal premodal-login" style="position:fixed;opacity:0px" id="modallogin" tabindex="-1" role="dialog"
+        aria-labelledby="modallogintitle">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="tab-content">
+                    <div id="modal-tab-login" class="tab-pane active">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modallogintitle">Welcome back!</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert alert-danger mb-3" id="login-error" style="display: none;"></div>
+                                                                                    <form class="preform " id="login-form" method="post">
+                                <div class="form-group">
+                                    <label class="prelabel" for="email">Email address</label>
+                                    <input type="text" autocomplete="username" class="form-control" id="email" placeholder="name@email.com"
+                                        name="username" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="prelabel" for="password">Password</label>
+                                    <input type="password" autocomplete="current-password" class="form-control" id="password" placeholder="Password"
+                                        name="password" required>
+                                </div>
+                                
+                                <div class="form-check custom-control custom-checkbox" style="margin-bottom: 12px;">
+                                    <div class="float-right">
+                                        <a href="javascript:;" class="link-highlight text-forgot forgot-tab-link">Forgot
+                                            password?</a>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                                                <div class="form-group login-btn mb-0">
+                                    <button id="btn-login" class="btn btn-primary btn-block">Login</button>
+                                    <div class="loading-relative" id="login-loading" style="display: none;">
+                                        <div class="loading">
+                                            <div class="span1"></div>
+                                            <div class="span2"></div>
+                                            <div class="span3"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                                                    </div>
+                        <div class="modal-footer text-center">
+                                                        Don't have an account? <a href="#" class="link-highlight register-tab-link"
+                                title="Register">Register</a> or <a href="#" class="link-highlight verify-tab-link"
+                                title="Account Verification">Verify</a>
+                                                    </div>
+                    </div>
+                    <div id="modal-tab-register" class="tab-pane fade">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modallogintitle2">Create an Account</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert alert-danger mb-3" id="register-error" style="display: none;"></div>
+                            <form class="preform" method="post" id="register-form">
+                                <div class="form-group">
+                                    <label class="prelabel" for="re-name">Your name</label>
+                                    <input type="text" autocomplete="name" class="form-control" id="re-name" placeholder="Your name"
+                                        name="display_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="prelabel" for="re-email">Email address</label>
+                                    <input type="email" autocomplete="email" class="form-control" id="re-email" placeholder="name@email.com"
+                                        name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="prelabel" for="re-password">Password</label>
+                                    <input type="password" autocomplete="new-password" class="form-control" id="re-password" placeholder="Password"
+                                        name="password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="prelabel" for="re-confirmpassword">Confirm Password</label>
+                                    <input type="password" autocomplete="new-password" class="form-control" id="re-confirmpassword"
+                                        placeholder="Confirm Password" name="password_confirmation" required>
+                                </div>
+                                                                <div class="form-group login-btn mb-0">
+                                    <button id="btn-register" class="btn btn-primary btn-block">Register</button>
+                                    <div class="loading-relative" id="register-loading" style="display: none;">
+                                        <div class="loading">
+                                            <div class="span1"></div>
+                                            <div class="span2"></div>
+                                            <div class="span3"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                                                    </div>
+                        <div class="modal-footer text-center">
+                            Have an account? <a href="#" class="link-highlight login-tab-link" title="Login">Login</a>
+                        </div>
+                    </div>
+                    <div id="modal-tab-forgot" class="tab-pane fade">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modallogintitle3">Reset Password</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body" style="padding-bottom: 20px;">
+                            <form class="preform" method="post" id="forgot-form">
+                                <div class="alert alert-success mb-3" id="forgot-success" style="display:none"></div>
+                                <div class="alert alert-danger mb-3" id="forgot-error" style="display:none"></div>
+                                <div class="form-group">
+                                    <label class="prelabel" for="forgot-email">Email address</label>
+                                    <input required type="text" class="form-control" id="forgot-email" name="account"
+                                        placeholder="name@email.com">
+                                </div>
+                                                                <div class="form-group login-btn mb-0">
+                                    <button class="btn btn-primary btn-block">Submit</button>
+                                    <div class="loading-relative" id="forgot-loading" style="display: none;">
+                                        <div class="loading">
+                                            <div class="span1"></div>
+                                            <div class="span2"></div>
+                                            <div class="span3"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer text-center">
+                            <a href="#" class="link-highlight login-tab-link" title="Back to Sign-in"><i class="fas fa-angle-left mr-2"></i>Back
+                                to Sign-in</a>
+                        </div>
+                    </div>
+                    <div id="modal-tab-verify" class="tab-pane fade">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modallogintitle4">Send Verification Email</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body" style="padding-bottom: 20px;">
+                            <form class="preform" method="post" id="verify-form">
+                                <div class="alert alert-success mb-3" id="verify-success" style="display:none"></div>
+                                <div class="alert alert-danger mb-3" id="verify-error" style="display:none"></div>
+                                <div class="form-group">
+                                    <label class="prelabel" for="verify-email">Your Email</label>
+                                    <input required type="email" class="form-control" id="verify-email" name="email"
+                                        placeholder="name@email.com">
+                                </div>
+                                                                <div class="form-group login-btn mb-0">
+                                    <button class="btn btn-primary btn-block">Submit</button>
+                                    <div class="loading-relative" id="verify-loading" style="display: none;">
+                                        <div class="loading">
+                                            <div class="span1"></div>
+                                            <div class="span2"></div>
+                                            <div class="span3"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer text-center">
+                            <a href="#" class="link-highlight login-tab-link" title="Back to Sign-in"><i class="fas fa-angle-left mr-2"></i>Back
+                                to Sign-in</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade premodal" id="requestmodal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Send Request</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="preform" id="request-form">
+                        <div class="form-group">
+                            <label class="prelabel">Anime name</label>
+                            <input type="text" class="form-control" name="title" placeholder="Anime name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="prelabel">Reference URL</label>
+                            <input type="text" class="form-control" name="ref_url" placeholder="Link to MAL / AL / AniDB if possible">
+                        </div>
+                        <div class="form-group">
+                            <label class="prelabel">Details</label>
+                            <textarea class="form-control" name="detail" placeholder="More details about it if possible" rows="3"></textarea>
+                        </div>
+                                                <div class="form-group login-btn mb-0">
+                            <button class="btn btn-primary btn-block">Send Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    
+    <script data-cfasync="false">
+        window.hiCsrf = function () {
+            var m = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
+            return m ? decodeURIComponent(m[1]) : '';
+        };
+        window.hianime_ajax = {
+            ajax_url: 'https://aniwave.ms/api/theme/ajax',
+            rest_url: 'https://aniwave.ms/api/theme/',
+            nonce: ''
+        };
+        window.hianime_ep_ajax = {
+            rest_url: 'https://aniwave.ms/api/theme/'
+        };
+        window.user = {
+            id: 0,
+            // optimistic hint from the last visit; corrected by auth.js once
+            // /api/theme/auth/state responds (listen for the 'auth:ready' event)
+            is_logged_in: window.localStorage.getItem('hianime_logged_in') === '1',
+            rest_url: 'https://aniwave.ms/api/theme/',
+            nonce: '',
+            settings: (function () { try { return JSON.parse(window.localStorage.getItem('settings')) || {}; } catch (e) { return {}; } })(),
+            avatar: '',
+            display_name: ''
+        };
+    </script>
+
+    
+    <script data-cfasync="false" src="https://aniwave.ms/theme/js/vendor.min.js?v=1795625213"></script>
+    <script data-cfasync="false">
+        // CSRF from the XSRF-TOKEN cookie at request time (cookie is set by the
+        // first API response — auth/state — so cached HTML needs no token)
+        $.ajaxSetup({
+            beforeSend: function (xhr) {
+                var token = window.hiCsrf();
+                if (token) xhr.setRequestHeader('X-XSRF-TOKEN', token);
+            }
+        });
+    </script>
+    
+    <script data-cfasync="false" src="https://aniwave.ms/theme/js/theme.min.js?v=1795625213"></script>
+        <script data-cfasync="false" src="https://aniwave.ms/theme/js/jquery.qtip.min.js?v=1789911658"></script>
+    
+    
+    
+    
+    <script data-cfasync="false">
+        $(function () {
+            // tab switching inside login modal
+            $(document).on('click', '.register-tab-link', function (e) {
+                e.preventDefault();
+                $('#modallogin .tab-pane').removeClass('active show');
+                $('#modal-tab-register').addClass('active show');
+            });
+            $(document).on('click', '.login-tab-link', function (e) {
+                e.preventDefault();
+                $('#modallogin .tab-pane').removeClass('active show');
+                $('#modal-tab-login').addClass('active show');
+            });
+            $(document).on('click', '.forgot-tab-link', function (e) {
+                e.preventDefault();
+                $('#modallogin .tab-pane').removeClass('active show');
+                $('#modal-tab-forgot').addClass('active show');
+            });
+            // Reveals the password form when member password sign-in is off.
+            // Purely cosmetic — the server independently decides who may use it.
+            $(document).on('click', '.staff-login-link', function (e) {
+                e.preventDefault();
+                $('#login-form').addClass('is-revealed').find('input[name="username"]').trigger('focus');
+                $('#staff-login-toggle').hide();
+            });
+
+            $(document).on('click', '.verify-tab-link', function (e) {
+                e.preventDefault();
+                $('#modallogin .tab-pane').removeClass('active show');
+                $('#modal-tab-verify').addClass('active show');
+            });
+
+            function formPayload($form) {
+                const payload = {};
+                $form.serializeArray().forEach(function (f) { payload[f.name] = f.value; });
+                return payload;
+            }
+
+            // Resolves a captcha token for `elementId` and hands `done` either
+            // the field to merge into the POST body, or `null` on failure.
+            // When captcha is off (window.hiCaptcha undefined) this resolves
+            // immediately with an empty field — zero behavior change.
+            function withCaptchaToken(elementId, done) {
+                if (!window.hiCaptcha) { done({}); return; }
+                hiCaptcha.getToken(elementId, function (token) {
+                    if (!token) { done(null); return; }
+                    const field = {};
+                    field[hiCaptcha.fieldName] = token;
+                    done(field);
+                });
+            }
+
+            $('#login-form').submit(function (e) {
+                e.preventDefault();
+                $('#login-error').hide();
+                $('#login-loading').show();
+                $('#btn-login').attr('disabled', true);
+                const $form = $(this);
+                withCaptchaToken('login-recaptcha', function (captchaField) {
+                    if (captchaField === null) {
+                        $('#login-loading').hide();
+                        $('#btn-login').removeAttr('disabled');
+                        $('#login-error').text('Captcha verification failed. Please try again.').show();
+                        return;
+                    }
+                    $.post('https://aniwave.ms/auth/login', $.extend(formPayload($form), captchaField))
+                        .done(function (res) {
+                            window.location.href = (res && res.redirect) ? res.redirect : window.location.href;
+                        })
+                        .fail(function (xhr) {
+                            $('#login-loading').hide();
+                            $('#btn-login').removeAttr('disabled');
+                            const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Login failed';
+                            $('#login-error').text(msg).show();
+                        });
+                });
+            });
+
+            $('#register-form').submit(function (e) {
+                e.preventDefault();
+                $('#register-error').hide();
+                $('#register-loading').show();
+                $('#btn-register').attr('disabled', true);
+                const $form = $(this);
+                withCaptchaToken('register-recaptcha', function (captchaField) {
+                    if (captchaField === null) {
+                        $('#register-loading').hide();
+                        $('#btn-register').removeAttr('disabled');
+                        $('#register-error').text('Captcha verification failed. Please try again.').show();
+                        return;
+                    }
+                    $.post('https://aniwave.ms/auth/register', $.extend(formPayload($form), captchaField))
+                        .done(function (res) {
+                            window.location.href = (res && res.redirect) ? res.redirect : window.location.href;
+                        })
+                        .fail(function (xhr) {
+                            $('#register-loading').hide();
+                            $('#btn-register').removeAttr('disabled');
+                            let msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Registration failed';
+                            $('#register-error').text(msg).show();
+                        });
+                });
+            });
+
+            $('#forgot-form').submit(function (e) {
+                e.preventDefault();
+                $('#forgot-error').hide();
+                $('#forgot-success').hide();
+                $('#forgot-loading').show();
+                const $form = $(this);
+                withCaptchaToken('forgot-recaptcha', function (captchaField) {
+                    if (captchaField === null) {
+                        $('#forgot-loading').hide();
+                        $('#forgot-error').text('Captcha verification failed. Please try again.').show();
+                        return;
+                    }
+                    $.post('https://aniwave.ms/auth/forgot-password', $.extend(formPayload($form), captchaField))
+                        .done(function (res) {
+                            $('#forgot-loading').hide();
+                            $('#forgot-success').text((res && res.message) || 'If the account exists, a reset link has been sent.').show();
+                        })
+                        .fail(function (xhr) {
+                            $('#forgot-loading').hide();
+                            const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Request failed';
+                            $('#forgot-error').text(msg).show();
+                        });
+                });
+            });
+
+            $('#verify-form').submit(function (e) {
+                e.preventDefault();
+                $('#verify-error').hide();
+                $('#verify-success').hide();
+                $('#verify-loading').show();
+                const $form = $(this);
+                withCaptchaToken('verify-recaptcha', function (captchaField) {
+                    if (captchaField === null) {
+                        $('#verify-loading').hide();
+                        $('#verify-error').text('Captcha verification failed. Please try again.').show();
+                        return;
+                    }
+                    $.post('https://aniwave.ms/auth/verify/resend', $.extend(formPayload($form), captchaField))
+                        .done(function (res) {
+                            $('#verify-loading').hide();
+                            $('#verify-success').text((res && res.message) || 'If that email belongs to an unverified account, a verification link has been sent.').show();
+                        })
+                        .fail(function (xhr) {
+                            $('#verify-loading').hide();
+                            const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Request failed';
+                            $('#verify-error').text(msg).show();
+                        });
+                });
+            });
+
+            // Auth flow feedback from redirects (query-param driven so cached HTML stays identical)
+            (function () {
+                const params = new URLSearchParams(window.location.search);
+                const providerNames = { google: 'Google', mal: 'MyAnimeList', anilist: 'AniList' };
+
+                function clean() {
+                    ['social_error', 'provider', 'verified', 'verify_error'].forEach((k) => params.delete(k));
+                    const qs = params.toString();
+                    window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : ''));
+                }
+
+                const verified = params.get('verified');
+                if (verified) {
+                    toastr.success(
+                        verified === 'already' ? 'Your email was already verified.' : 'Email verified — your profile now shows the verified badge.',
+                        '', { timeout: 8000 }
+                    );
+                    clean();
+                    return;
+                }
+
+                if (params.get('verify_error')) {
+                    toastr.error('That verification link is invalid or has expired. Request a new one from the login window.', '', { timeout: 8000 });
+                    clean();
+                    return;
+                }
+
+                const socialError = params.get('social_error');
+                if (!socialError) return;
+
+                const label = providerNames[params.get('provider')] || 'that provider';
+                const messages = {
+                    email_taken: 'An account with this email already exists. Sign in with your password, then connect ' + label + ' from your profile settings.',
+                    disabled: 'Sign-in is currently disabled.',
+                    registration_disabled: 'Registration is currently disabled.',
+                    cancelled: 'The ' + label + ' sign-in was cancelled.',
+                    state_mismatch: 'That sign-in attempt expired. Please try again.',
+                    banned: 'Your account has been banned.',
+                    inactive: 'This account is no longer available.'
+                };
+
+                toastr.error(messages[socialError] || 'Could not sign you in with ' + label + '. Please try again.', '', { timeout: 10000 });
+                clean();
+
+                if (socialError === 'email_taken') {
+                    $('#modallogin').modal('show');
+                }
+            })();
+
+            $('#request-form').submit(function (e) {
+                e.preventDefault();
+                const $form = $(this);
+                withCaptchaToken('request-captcha', function (captchaField) {
+                    if (captchaField === null) {
+                        toastr.error('Captcha verification failed. Please try again.', "", { timeout: 6000 });
+                        return;
+                    }
+                    $.post('https://aniwave.ms/ajax/anime/request', $.extend(formPayload($form), captchaField))
+                        .done(function (res) {
+                            toastr.success((res && res.message) || 'Request submitted. Thank you!', "", { timeout: 6000 });
+                            $form[0].reset();
+                            $('#requestmodal').modal('hide');
+                        })
+                        .fail(function (xhr) {
+                            const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Request failed';
+                            toastr.error(msg, "", { timeout: 6000 });
+                        });
+                });
+            });
+        });
+    </script>
+
+    
+    <script>
+        $(function () {
+            function closeMobileSearch() {
+                $('#search').removeClass('is-mobile-open');
+                $('#mobile_search').removeClass('active').find('i').removeClass('fa-times').addClass('fa-search');
+            }
+
+            // Mobile Aniwave search icon toggle (.is-mobile-open)
+            $(document).on('click', '#mobile_search', function (e) {
+                if (window.innerWidth > 780) return;
+                e.preventDefault();
+                e.stopPropagation();
+                var $search = $('#search');
+                if ($search.hasClass('is-mobile-open')) {
+                    closeMobileSearch();
+                } else {
+                    $('.dropdown.show, .dropdown-menu.show').removeClass('show');
+                    $('[data-toggle="dropdown"]').attr('aria-expanded', 'false');
+                    $('#sidebar_menu, #mobile_menu, #sidebar_menu_bg').removeClass('active');
+                    $search.addClass('is-mobile-open');
+                    $('#mobile_search').addClass('active').find('i').removeClass('fa-search').addClass('fa-times');
+                    setTimeout(function () {
+                        $search.find('.search-input').focus();
+                    }, 100);
+                }
+            });
+
+            // Close mobile search when dropdown or hamburger menu opens
+            $(document).on('show.bs.dropdown', function () {
+                closeMobileSearch();
+            });
+            $(document).on('click', '#mobile_menu', function () {
+                closeMobileSearch();
+                $('.dropdown.show, .dropdown-menu.show').removeClass('show');
+                $('[data-toggle="dropdown"]').attr('aria-expanded', 'false');
+            });
+
+            // Toggle GENRE submenu in Aniwave drawer
+            $(document).on('click', '.aniwave-menu-genre-toggle', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('.aniwave-menu-types-toggle').removeClass('active');
+                $('.aniwave-menu-layout, #sidebar_menu').removeClass('is-types-open');
+                var isActive = $(this).toggleClass('active').hasClass('active');
+                $('.aniwave-menu-layout, #sidebar_menu').toggleClass('is-genre-open', isActive);
+            });
+
+            // Toggle TYPES submenu in Aniwave drawer
+            $(document).on('click', '.aniwave-menu-types-toggle', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('.aniwave-menu-genre-toggle').removeClass('active');
+                $('.aniwave-menu-layout, #sidebar_menu').removeClass('is-genre-open');
+                var isActive = $(this).toggleClass('active').hasClass('active');
+                $('.aniwave-menu-layout, #sidebar_menu').toggleClass('is-types-open', isActive);
+            });
+
+            // Close mobile search if clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('#search, #mobile_search').length) {
+                    closeMobileSearch();
+                }
+            });
+        });
+    </script>
+
+    <script data-cfasync="false">
+    $('#toggle-filter').on('click', function () {
+        $('#cate-filter').slideToggle(150);
+    });
+    // `main.js` (bundled into theme.min.js) binds its own direct click handler on
+    // .f-genre-item that also calls toggleClass('active') — with our delegated
+    // handler that made two toggles per click, so the chip never changed state.
+    // That legacy handler only exists to feed a `#f-genre-ids` hidden input this
+    // form does not use (hiSubmitFilter reads .active directly), so drop it and
+    // let this one own the state. Bound after theme.min.js has run.
+    $(function () {
+        $('.f-genre-item').off('click');
+    });
+
+    $(document).on('click', '.f-genre-item', function () {
+        $(this).toggleClass('active');
+    });
+    $(document).on('click', '.aniwave-filter-dropdown-toggle', function (event) {
+        event.preventDefault();
+        var $dropdown = $(this).closest('.aniwave-filter-dropdown');
+        $('.aniwave-filter-dropdown').not($dropdown).removeClass('is-open').find('.aniwave-filter-dropdown-toggle').attr('aria-expanded', 'false');
+        $dropdown.toggleClass('is-open');
+        $(this).attr('aria-expanded', $dropdown.hasClass('is-open') ? 'true' : 'false');
+        if ($dropdown.hasClass('is-open') && window.matchMedia('(max-width: 480px)').matches) {
+            var toggleRect = this.getBoundingClientRect();
+            var menu = $dropdown.find('.aniwave-filter-dropdown-menu').get(0);
+            if ($dropdown.hasClass('aniwave-filter-year-dropdown')) {
+                menu.style.left = (10 - $dropdown.get(0).getBoundingClientRect().left) + 'px';
+            } else if ($dropdown.hasClass('aniwave-filter-genre-dropdown')) {
+                menu.style.setProperty('--aniwave-dropdown-top', (toggleRect.bottom + 8) + 'px');
+            }
+        }
+    });
+    $(document).on('click', function (event) {
+        if (!$(event.target).closest('.aniwave-filter-dropdown').length) {
+            $('.aniwave-filter-dropdown').removeClass('is-open').find('.aniwave-filter-dropdown-toggle').attr('aria-expanded', 'false');
+        }
+    });
+    $(document).on('change', '.aniwave-filter-dropdown-menu input', function () {
+        var $dropdown = $(this).closest('.aniwave-filter-dropdown');
+        var $label = $dropdown.find('.aniwave-filter-dropdown-label').first();
+        var selected = $dropdown.find('.aniwave-filter-dropdown-menu input:checked').map(function () {
+            return $(this).siblings('span').text().trim();
+        }).get();
+        $label.text(selected.length ? selected.join(', ') : $label.data('placeholder'));
+    });
+    function hiSubmitFilter() {
+        var form = document.getElementById('filter-form');
+        var formData = new FormData(form);
+        var params = new URLSearchParams();
+
+        for (var pair of formData.entries()) {
+            if (pair[1] && pair[1].trim() !== '') {
+                params.append(pair[0], pair[1]);
+            }
+        }
+        document.querySelectorAll('.f-genre-item.active').forEach(function (el) {
+            params.append('genre[]', el.getAttribute('data-id'));
+        });
+
+        var queryString = params.toString();
+        window.location.href = queryString ? form.action + '?' + queryString : form.action;
+    }
+</script>
+
+    </body>
+
+</html>

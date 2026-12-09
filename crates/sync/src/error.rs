@@ -20,6 +20,12 @@ pub enum SyncError {
     #[error("rate limited; retry after {retry_after_seconds:?} seconds")]
     RateLimited { retry_after_seconds: Option<u64> },
 
+    #[error("network error: {0}")]
+    Network(String),
+
+    #[error("token store error: {0}")]
+    TokenStore(String),
+
     #[error("core error: {0}")]
     Core(#[from] kurose_core::CoreError),
 }

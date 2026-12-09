@@ -367,3 +367,57 @@ mod tests {
         assert_eq!(rest[0].1.progress, 2);
     }
 }
+
+impl Cache {
+    /// All cached list entries, most recently edited first.
+    pub fn all_list_entries(&self) -> Result<Vec<MediaListEntry>, CoreError> {
+        let mut statement = self.conn.prepare(
+            "SELECT media_id, status, dirty, updated_at_ms
+             FROM list_entries ORDER BY updated_at_ms DESC",
+        )?;
+        let rows = statement.query_map([], |row| {
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, i64>(2)?,
+                row.get::<_, i64>(3)?,
+            ))
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            let (media_id, status, dirty, updated_at_ms) = row?;
+            let Ok(media_id) = u32::try_from(media_id) else {
+                continue;
+            };
+            let status = match status.as_str() {
+                "CURRENT" | "Current" => ListStatus::Current,
+                "PLANNING" | "Planning" => ListStatus::Planning,
+                "COMPLETED" | "Completed" => ListStatus::Completed,
+                "DROPPED" | "Dropped" => ListStatus::Dropped,
+                "PAUSED" | "Paused" => ListStatus::Paused,
+                "REPEATING" | "Repeating" => ListStatus::Repeating,
+                other => {
+                    let _ = other;
+                    ListStatus::Current
+                }
+            };
+            let mut entry = MediaListEntry::new(MediaId(media_id), status, updated_at_ms);
+            entry.dirty = dirty != 0;
+            out.push(entry);
+        }
+        Ok(out)
+    }
+
+    /// Every cached media row. Small libraries fit comfortably in memory.
+    pub fn all_media(&self) -> Result<Vec<Media>, CoreError> {
+        let mut statement = self.conn.prepare("SELECT payload FROM media")?;
+        let rows = statement.query_map([], |row| row.get::<_, String>(0))?;
+        let mut out = Vec::new();
+        for row in rows {
+            if let Ok(media) = serde_json::from_str::<Media>(&row?) {
+                out.push(media);
+            }
+        }
+        Ok(out)
+    }
+}

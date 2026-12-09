@@ -4,7 +4,9 @@ use serde_json::Value;
 use kurose_core::{Media, MediaId, MediaKind};
 
 use crate::anilist::documents;
-use crate::anilist::model::{ApiMedia, ListEntryInput, SavedEntry, SearchPage, Viewer};
+use crate::anilist::model::{
+    ApiListCollection, ApiMedia, ApiRelations, ListEntryInput, SavedEntry, SearchPage, Viewer,
+};
 use crate::anilist::GRAPHQL_ENDPOINT;
 use crate::error::SyncError;
 use crate::transport::{GraphqlRequest, Transport};
@@ -119,6 +121,52 @@ impl<T: Transport> AniListClient<T> {
             true,
         )?;
         self.parse("SaveMediaListEntry", data)
+    }
+
+    fn browse(&self, document: &str, kind: MediaKind, page: u32) -> Result<SearchPage, SyncError> {
+        let query = format!("{}\n{}", document, documents::MEDIA_FIELDS);
+        let data = self.execute(&query, documents::browse_variables(kind, page, 25), false)?;
+        self.parse("Page", data)
+    }
+
+    pub fn trending(&self, kind: MediaKind, page: u32) -> Result<SearchPage, SyncError> {
+        self.browse(documents::TRENDING, kind, page)
+    }
+
+    pub fn popular(&self, kind: MediaKind, page: u32) -> Result<SearchPage, SyncError> {
+        self.browse(documents::POPULAR, kind, page)
+    }
+
+    pub fn list_collection(
+        &self,
+        user_id: u32,
+        kind: MediaKind,
+    ) -> Result<ApiListCollection, SyncError> {
+        let query = format!("{}\n{}", documents::LIST_COLLECTION, documents::MEDIA_FIELDS);
+        let data = self.execute(
+            &query,
+            documents::list_collection_variables(user_id, kind),
+            true,
+        )?;
+        let collection: ApiListCollection = self.parse("MediaListCollection", data)?;
+        Ok(collection)
+    }
+
+    pub fn relations(&self, id: MediaId) -> Result<ApiRelations, SyncError> {
+        let query = format!("{}\n{}", documents::RELATIONS, documents::MEDIA_FIELDS);
+        let data = self.execute(query.as_str(), documents::media_variables(id), false)?;
+        let media = data
+            .get("Media")
+            .cloned()
+            .filter(|v| !v.is_null())
+            .ok_or_else(|| SyncError::MalformedResponse("missing Media".into()))?;
+        serde_json::from_value(
+            media
+                .get("relations")
+                .cloned()
+                .unwrap_or_else(|| serde_json::json!({"edges": []})),
+        )
+        .map_err(|e| SyncError::MalformedResponse(format!("relations: {e}")))
     }
 
     /// A convenience wrapper used by the progress reporter.

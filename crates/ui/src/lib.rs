@@ -5,9 +5,11 @@
 
 pub mod error;
 pub mod geom;
+pub mod gpu;
 pub mod motion;
 
 pub use error::UiError;
+pub use gpu::{probe as probe_gpu, GpuAdapter, GpuStatus};
 pub use geom::{Point, Rect, Size};
 pub use motion::{
     container::{ContainerSample, ContainerTransform},

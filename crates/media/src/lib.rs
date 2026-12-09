@@ -6,13 +6,20 @@
 
 pub mod aniskip;
 pub mod download;
+pub mod download_engine;
+pub mod epub;
 pub mod error;
+pub mod http;
+pub mod mpv;
 pub mod player;
 pub mod progress;
 pub mod reader;
 
-pub use aniskip::{AniSkipSchedule, SkipHint, SkipKind, SkipSegment};
+pub use aniskip::{AniSkipClient, AniSkipSchedule, SkipHint, SkipKind, SkipSegment};
 pub use download::{DownloadQueue, DownloadState, DownloadTask};
+pub use download_engine::{DownloadProgress, Downloader};
+pub use epub::{EpubBook, EpubChapter};
+pub use mpv::{Mpv, MpvEventInfo};
 pub use error::MediaError;
 pub use player::{PlaybackEvent, PlaybackState, Player};
 pub use progress::{ProgressDecision, ProgressReporter, SyncReason};

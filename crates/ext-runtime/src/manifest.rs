@@ -19,6 +19,7 @@ pub enum Capability {
     Details,
     Episodes,
     Chapters,
+    Pages,
     Sources,
     Http,
 }
@@ -30,6 +31,7 @@ impl Capability {
             Capability::Details => "details",
             Capability::Episodes => "episodes",
             Capability::Chapters => "chapters",
+            Capability::Pages => "pages",
             Capability::Sources => "sources",
             Capability::Http => "http",
         }
