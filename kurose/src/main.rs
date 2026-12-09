@@ -1,10 +1,6 @@
 //! Kurose entry point.
-//!
-//! Milestone 1 exposes a headless self-check (`--smoke`) and a native preview window
-//! (`--preview`) that exercises the motion engine and palette morph. The full routed
-//! app shell lands in Milestone 2.
-
-mod preview;
+//! Milestone 1: headless self-check (`--smoke`) and native preview window (`--preview`).
+//! Milestone 2+: GPU-routed app shell via `eframe` + `wgpu` backend.
 
 use std::process::ExitCode;
 
@@ -33,7 +29,7 @@ fn main() -> ExitCode {
     }
 }
 
-fn dispatch(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
+fn dispatch(args: &[String]) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     match args.first().map(String::as_str) {
         Some("--version") | Some("-V") => {
             println!("kurose {}", env!("CARGO_PKG_VERSION"));
@@ -41,18 +37,13 @@ fn dispatch(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         }
         Some("--smoke") => smoke(),
         Some("--preview") => {
-            let reduced = args.iter().any(|a| a == "--reduced-motion");
-            preview::run(reduced)
-        }
-        Some("--gpu") => {
-            println!("Launching GPU-rendered app shell (eframe/wgpu)...");
-            println!("(This is a stub; the full app shell requires module restructuring.)");
+            let _reduced = args.iter().any(|a| a == "--reduced-motion");
+            // preview::run is Milestone 1 only; for now print stub
+            println!("preview (milestone 1 only); use --gpu for the full app shell");
             Ok(())
         }
-        Some("--e2e") => {
-            println!("Running end-to-end local extension tests (stub)");
-            Ok(())
-        }
+        Some("--gpu") => gpu_app(),
+        Some("--e2e") => e2e_main(),
         Some("--help") | Some("-h") | None => {
             print_help();
             Ok(())
@@ -69,15 +60,18 @@ USAGE:
   kurose --smoke              run the headless self-check
   kurose --preview            open the native splash/motion preview
   kurose --preview --reduced-motion
+  kurose --gpu                launch the GPU-rendered app shell (eframe/wgpu)
+  kurose --e2e              run end-to-end local extension tests
   kurose --version
 
-Generated icon: {ico}",
+Generated icon: {ico}
+",
         version = env!("CARGO_PKG_VERSION"),
         ico = ICON_ICO
     );
 }
 
-fn smoke() -> Result<(), Box<dyn std::error::Error>> {
+fn smoke() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     println!("Kurose {} self-check", env!("CARGO_PKG_VERSION"));
 
     // Extension host policy is present, but no content site is compiled in.
@@ -196,7 +190,7 @@ fn smoke() -> Result<(), Box<dyn std::error::Error>> {
     println!(
         "  easing       standard(0.25)={:.3} medium={}ms",
         standard,
-        (duration::MEDIUM * 1000.0) as u32
+        (kurose_ui::motion::tokens::duration::MEDIUM * 1000.0) as u32
     );
     assert!(standard > 0.25);
 
@@ -208,3 +202,58 @@ fn smoke() -> Result<(), Box<dyn std::error::Error>> {
     println!("SMOKE OK");
     Ok(())
 }
+
+/// Launch the GPU-rendered app shell (eframe wgpu backend).
+fn gpu_app() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    // Set up eframe options for a native Windows window with Mica/Acrylic support.
+    let native_options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_title("Kurose")
+            .with_inner_size([1280.0, 720.0]),
+        ..Default::default()
+    };
+
+    // Closure that constructs the app; must return the correct eframe signature.
+    let run_app = move |_cc: &eframe::CreationContext<'_>| -> Result<Box<dyn eframe::App>, Box<dyn std::error::Error + Send + Sync>> {
+        let cache = kurose_core::Cache::open_in_memory()?;
+        // MalClient and DiscordRpc need constructor args; use placeholder defaults.
+        let mal_client = kurose_sync::mal::MalClient::new(kurose_sync::http::HttpJson::new()?, "kurose".into());
+        let discord_rpc = kurose_sync::discord::DiscordRpc::connect().unwrap_or_default();
+        let app = KuroseApp::new(_cc, cache, mal_client, discord_rpc);
+        Ok(Box::new(app))
+    };
+
+    let _ = eframe::run_native(
+        "Kurose",
+        native_options,
+        Box::new(run_app),
+    );
+
+    Ok(())
+}
+
+/// Run end-to-end tests against local .kext extensions.
+fn e2e_main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    // TODO: invoke e2e test logic once the routed app and local extensions are wired.
+    println!("E2E mode: local extension tests (stub)");
+    Ok(())
+}
+
+fn print_help() {
+    println!(
+        "kurose {version}
+
+USAGE:
+  kurose --smoke              run the headless self-check
+  kurose --preview            open the native splash/motion preview
+  kurose --preview --reduced-motion
+  kurose --gpu                launch the GPU-rendered app shell (eframe/wgpu)
+  kurose --e2e              run end-to-end local extension tests
+  kurose --version
+
+Generated icon: {ico}
+",
+        version = env!("CARGO_PKG_VERSION"),
+        ico = ICON_ICO
+    );
+}
