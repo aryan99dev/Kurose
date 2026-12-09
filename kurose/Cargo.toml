@@ -19,14 +19,6 @@ kurose-ui.workspace = true
 serde_json.workspace = true
 eframe.workspace = true
 egui.workspace = true
-egui_extras.workspace = true
-image.workspace = true
-rfd.workspace = true
-minifb = { version = "0.27", optional = true }
-
-[features]
-default = ["preview"]
-preview = ["dep:minifb"]
 
 [build-dependencies]
 resvg = "0.44"

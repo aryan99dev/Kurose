@@ -1,9 +1,12 @@
 /target
+installer/target/
 **/*.rs.bk
 .tmp-reference/
 extensions-local/
 *.kext
 kurose.ico
+!installer/assets/kurose.ico
+*.exe
 assets/generated/
 .env
 .env.*

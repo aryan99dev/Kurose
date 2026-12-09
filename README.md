@@ -68,8 +68,8 @@ cargo run -- --smoke
 # Native motion preview (Milestone 1)
 cargo run -- --preview
 
-# GPU-rendered app shell (Milestone 2+)
-cargo run -- --gpu
+# Native app window (default; same as --gpu)
+cargo run
 
 # End-to-end local extension tests
 cargo run -- --e2e
@@ -79,7 +79,12 @@ cargo run -- --e2e
 ```bash
 cargo build --release -p kurose
 # Produces kurose.exe in target/release/
-# Distribution zip: dist/Kurose-windows-x64.zip
+
+# Build the self-contained installer (installs to %LOCALAPPDATA%\Kurose,
+# creates Start Menu + Desktop shortcuts, and launches the app):
+cd installer && cargo build --release
+# Output: installer/target/release/KuroseSetup.exe
+# Release asset: dist/KuroseSetup.exe
 ```
 
 ## Technical Notes

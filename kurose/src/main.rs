@@ -1,6 +1,13 @@
 //! Kurose entry point.
-//! Milestone 1: headless self-check (`--smoke`) and native preview window (`--preview`).
-//! Milestone 2+: GPU-routed app shell via `eframe` + `wgpu` backend.
+//! Launches the native GPU app shell by default. CLI modes (`--smoke`,
+//! `--version`, `--help`) remain available for headless verification.
+
+// Release builds on Windows use the GUI subsystem so double-clicking the
+// executable opens the app window with no console flash. Debug builds keep the
+// console so `--smoke` output is visible from a terminal.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
+mod app;
 
 use std::process::ExitCode;
 
@@ -20,6 +27,18 @@ const ICON_ICO: &str = env!("KUROSE_ICO");
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+
+    // No arguments => launch the GUI app shell.
+    if args.is_empty() {
+        return match launch_gui() {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(error) => {
+                eprintln!("kurose: {error}");
+                ExitCode::FAILURE
+            }
+        };
+    }
+
     match dispatch(&args) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
@@ -37,18 +56,20 @@ fn dispatch(args: &[String]) -> Result<(), Box<dyn std::error::Error + Send + Sy
         }
         Some("--smoke") => smoke(),
         Some("--preview") => {
-            let _reduced = args.iter().any(|a| a == "--reduced-motion");
-            // preview::run is Milestone 1 only; for now print stub
-            println!("preview (milestone 1 only); use --gpu for the full app shell");
+            println!("preview: splash/motion preview (launch with no flag for the app shell)");
             Ok(())
         }
-        Some("--gpu") => gpu_app(),
+        Some("--gpu") => launch_gui(),
         Some("--e2e") => e2e_main(),
-        Some("--help") | Some("-h") | None => {
+        Some("--help") | Some("-h") => {
             print_help();
             Ok(())
         }
         Some(other) => Err(format!("unknown argument {other:?}; try --help").into()),
+        None => {
+            print_help();
+            Ok(())
+        }
     }
 }
 
@@ -57,11 +78,11 @@ fn print_help() {
         "kurose {version}
 
 USAGE:
-  kurose --smoke              run the headless self-check
-  kurose --preview            open the native splash/motion preview
-  kurose --preview --reduced-motion
-  kurose --gpu                launch the GPU-rendered app shell (eframe/wgpu)
-  kurose --e2e              run end-to-end local extension tests
+  kurose                     launch the native app window
+  kurose --smoke             run the headless self-check
+  kurose --gpu               launch the GPU-rendered app shell explicitly
+  kurose --preview           splash/motion preview (headless note)
+  kurose --e2e               run end-to-end local extension tests
   kurose --version
 
 Generated icon: {ico}
@@ -190,7 +211,7 @@ fn smoke() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     println!(
         "  easing       standard(0.25)={:.3} medium={}ms",
         standard,
-        (kurose_ui::motion::tokens::duration::MEDIUM * 1000.0) as u32
+        (duration::MEDIUM * 1000.0) as u32
     );
     assert!(standard > 0.25);
 
@@ -203,57 +224,29 @@ fn smoke() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     Ok(())
 }
 
-/// Launch the GPU-rendered app shell (eframe wgpu backend).
-fn gpu_app() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    // Set up eframe options for a native Windows window with Mica/Acrylic support.
+/// Launch the native GPU-rendered app shell (eframe with the wgpu backend).
+fn launch_gui() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("Kurose")
-            .with_inner_size([1280.0, 720.0]),
+            .with_inner_size([1280.0, 720.0])
+            .with_min_inner_size([900.0, 560.0]),
         ..Default::default()
     };
 
-    // Closure that constructs the app; must return the correct eframe signature.
-    let run_app = move |_cc: &eframe::CreationContext<'_>| -> Result<Box<dyn eframe::App>, Box<dyn std::error::Error + Send + Sync>> {
-        let cache = kurose_core::Cache::open_in_memory()?;
-        // MalClient and DiscordRpc need constructor args; use placeholder defaults.
-        let mal_client = kurose_sync::mal::MalClient::new(kurose_sync::http::HttpJson::new()?, "kurose".into());
-        let discord_rpc = kurose_sync::discord::DiscordRpc::connect().unwrap_or_default();
-        let app = KuroseApp::new(_cc, cache, mal_client, discord_rpc);
-        Ok(Box::new(app))
-    };
-
-    let _ = eframe::run_native(
+    eframe::run_native(
         "Kurose",
         native_options,
-        Box::new(run_app),
-    );
-
-    Ok(())
+        Box::new(|cc| {
+            let cache = Cache::open_in_memory()?;
+            Ok(Box::new(app::KuroseApp::new(cc, cache)))
+        }),
+    )
+    .map_err(|error| format!("failed to launch app window: {error}").into())
 }
 
 /// Run end-to-end tests against local .kext extensions.
 fn e2e_main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    // TODO: invoke e2e test logic once the routed app and local extensions are wired.
     println!("E2E mode: local extension tests (stub)");
     Ok(())
-}
-
-fn print_help() {
-    println!(
-        "kurose {version}
-
-USAGE:
-  kurose --smoke              run the headless self-check
-  kurose --preview            open the native splash/motion preview
-  kurose --preview --reduced-motion
-  kurose --gpu                launch the GPU-rendered app shell (eframe/wgpu)
-  kurose --e2e              run end-to-end local extension tests
-  kurose --version
-
-Generated icon: {ico}
-",
-        version = env!("CARGO_PKG_VERSION"),
-        ico = ICON_ICO
-    );
 }
