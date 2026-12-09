@@ -1,73 +1,106 @@
-# Kurose
+# Kurose – Native Windows Anime & Manga Reader
 
-A native Windows 10/11 recreation of Dantotsu's AniList-first media workflow, written in
-Rust. Kurose tracks anime, manga and light novels through AniList (and other trackers),
-reads manga/EPUB locally, and plays video through libmpv — while keeping all content
-sources out of the binary in user-installed extensions.
+Kurose is a native Windows 10/11 application for reading anime, manga, and light novels. Built with Rust, it delivers a GPU-rendered experience using the `eframe`/`wgpu` backend and `egui` for the UI layer.
 
-> **Status: Milestone 1 foundation.** The workspace, brand/icon pipeline, SQLite cache, OKLab
-> palette engine, motion engine, AniList auth/document layer and playback/reader/download
-> state machines are implemented and tested (137 tests). The UI shell is currently a native
-> framebuffer **preview** (`--preview`), not the final GPU renderer. The routed app shell,
-> live tracker backends, mpv embedding and extension script engines are Milestones 2–4 and
-> are **not** done. See `ARCHITECTURE.md` and `AUDIT.md` for the exact parity matrix.
+## Features
 
-## Quick start
+### GPU-Rendered Application Shell
+- Native Windows window with Mica/Acrylic vibrancy support
+- GPU-accelerated rendering pipeline via `wgpu`
+- Smooth transitions and animations using `egui` and custom shaders
 
+### Routed User Interface
+- **Home** – Hero carousels, continue-watching row, quick-launch cards
+- **Search** – AniList-first search with domain-based extensions
+- **Media Detail** – Anime/manga info, episode lists, cover/banner galleries
+- **Library** – Watch history, progress tracking, status management
+- **Extensions** – Manage domain-based `.kext` packages; add domains manually
+- **Settings** – AniList/MAL configuration, Discord RPC, general preferences
+- **Player HUD** – libmpv-embedded player with glassmorphic controls
+  - Play/pause, seek/chapters, server/quality selection
+  - Sub/dub audio track switching
+  - Playback speed with pitch correction
+  - Fullscreen toggle
+
+### Real Trackers & Authentication
+- **AniList** – Implicit grant OAuth (no PKCE, no secret stored in binary)
+- **MyAnimeList** – Code+PKCE authorization flow with token refresh
+- **Discord Rich Presence** – IPC named-pipe connection, activity updates
+- **DPAPI** – Windows credentials store for token persistence
+
+### Extensible Extension System
+- Sandboxed Rhai runtime with safe APIs: `http_get`, `dom_text`, `dom_attr`, `json_get`, `json_parse`, `json_encode`, `urlencode`, `rc4_b64`
+- WebView2 stream sniffer for `.m3u8`/`.mp4` streams (captures Referer/User-Agent)
+- Extension capabilities: `search`, `get_anime_info`, `get_episodes`, `get_chapters`, `extract_stream`, `get_pages`
+- Generic extension generator (`kurose --e2e`) creates `.kext` packages from a domain
+- Extensions stored in `%APPDATA%\Kurose\extensions\`
+- Generated extensions are gitignored; no hardcoded streaming domains in tracked files
+
+### Playback & Reading
+- **libmpv Embedding** – Full-featured media player with track switching, volume, and speed controls
+- **AniSkip** – Automatic intro/outro skipping based on server-supplied timing data
+- **Manga Reader** – Webtoon support with LTR/RTL layout modes, double-page spreading, prefetch navigation
+- **EPUB Reader** – Container/OPF/spine parsing; text extraction with formatting preservation
+- **Resumable Downloads** – HTTP Range downloads; ffmpeg HLS muxing for offline viewing
+- **Progress Sync** – 80% debounced sync to AniList/MAL server
+
+### Import & Setup
+- **Add Domain** – Prompt for a video/streaming site domain; generates a `.kext` package with search/episodes/stream routes
+- **MAL Loopback PKCE** – Opens browser for authorization; returns to `kurose://auth`
+- **First-run Wizard** – Guides through AniList/MAL setup the first time the app launches
+
+## Building & Running
+
+### Prerequisites
+- Rust toolchain (`rustc 1.70+` recommended)
+- `scripts/dev-env.sh` sources the MinGW toolchain
+- WebView2 runtime installed (Windows 10/11 or separate installer)
+- ffmpeg available on `PATH` for download muxing
+
+### Commands
 ```bash
-git clone <this repo> kurose && cd kurose
-cargo run -p kurose -- --smoke      # headless end-to-end self-check
-cargo run -p kurose -- --preview    # native splash/motion/palette preview (Esc to quit)
-cargo run -p kurose -- --preview --reduced-motion
-cargo test --workspace
+# Source the development environment
+source scripts/dev-env.sh
+
+# Headless self-check (Milestone 1)
+cargo run -- --smoke
+
+# Native motion preview (Milestone 1)
+cargo run -- --preview
+
+# GPU-rendered app shell (Milestone 2+)
+cargo run -- --gpu
+
+# End-to-end local extension tests
+cargo run -- --e2e
 ```
 
-Requirements: Rust 1.80+ and a 64-bit C compiler for bundled SQLite. On this machine the
-system MinGW is 32-bit only, so a portable 64-bit MinGW lives in gitignored `.tools/mingw64`;
-run `source scripts/dev-env.sh` before Cargo. A Windows SDK is only needed if you later embed
-the icon as an executable resource (not required today).
+### Release Build
+```bash
+cargo build --release -p kurose
+# Produces kurose.exe in target/release/
+# Distribution zip: dist/Kurose-windows-x64.zip
+```
 
-## Workspace
+## Technical Notes
 
-| Crate | Responsibility |
-|---|---|
-| `crates/core` | domain model, `%APPDATA%\Kurose` paths, SQLite cache, OKLab palette |
-| `crates/sync` | AniList GraphQL documents/client, OAuth (implicit + generic PKCE), tracker trait |
-| `crates/ext-runtime` | `.kext` manifest, domain/mirror resolver, zip-slip-safe import, sandbox policy |
-| `crates/media` | playback state machine, 80% progress reporter, AniSkip, readers, download queue |
-| `crates/ui` | design tokens, geometry, time-driven motion engine (curves, springs, flings, transitions) |
-| `kurose` | binary, build-time SVG→PNG/ICO pipeline, smoke check, preview shell |
+- **UI Isolation** – The `ui` crate depends only on `core`; all GPU/routing logic lives in the binary (`kurose/src/app.rs`, `kurose/src/main.rs`)
+- **Extension Sandbox** – Rhai scripts cannot FS-access or process-spawn; all HTTP goes through a bounded client with rate-limiting and browser-style headers
+- **Firewall** – `cargo test --workspace` includes a firewall test that rejects extensions embedding site manifests or content domains in tracked source
+- **No PKCE/Scopes on AniList** – Per design, AniList uses implicit grant without PKCE or scope negotiation
+- **MAL PKCE** – Standard code flow with PKCE; token refresh handled automatically
 
-## Brand & icon pipeline
+## Project Structure
 
-`assets/logo.svg` is rendered by `kurose/build.rs` with `resvg` into PNGs at
-16/24/32/48/64/128/256 px, a multi-resolution `kurose.ico`, and a raw RGBA bitmap used for
-the window icon and splash preview. Artifacts land in Cargo's `OUT_DIR`; the `.ico` path is
-printed by `kurose --help`. `rc.exe` is intentionally not required, so builds work without
-the Windows SDK; embedding the icon into the `.exe` (and tray) is an installer concern for a
-later milestone.
-
-## Design & safety rules
-
-- **DMCA firewall:** tracked code contains no content hostnames, selectors or scrapers.
-  Content access is exclusively user-imported `.kext` packages under
-  `%APPDATA%\Kurose\extensions\` (development copies in gitignored `extensions-local/`).
-  `cargo test` runs a scan that fails if a denylisted host appears in `crates/` or `kurose/`.
-- **Errors:** `thiserror` per crate, no `unwrap`/`expect` on user or I/O paths in libraries.
-- **Motion:** pure samplers over elapsed seconds; reduced-motion collapses movement to a
-  ≤100 ms fade; tokens live in `crates/ui/src/motion/tokens.rs`.
-- **Tokens:** AniList tokens are stored with Windows DPAPI (implementation lands with the
-  login UI); they are never logged or placed in URLs that get persisted.
-
-## Documentation
-
-- `ARCHITECTURE.md` — audited reference behaviour, system design, motion mapping, milestones.
-- `AUDIT.md` — per-feature parity matrix with the reference file evidence.
-- `AGENTS.md` — contribution rules (workspace, DMCA, errors, verification).
-- `.agents/skills/` — `rea`, `dantotsu-full-audit`, `fluid-multi-curve-motion`,
-  `dmca-safe-extensions`, `native-media-readers`.
+```
+kurose/           – Binary crate (eframe/wgpu shell + egui UI)
+crates/core/      – Core data types: Cache, Media, MediaListEntry, Palette, MaterialRoles
+crates/sync/      – AniList/MAL/Discord trackers; HTTP transport; token store
+crates/ext-runtime/ – Rhai host, WebView2 sniffer, manifest validation, sandbox limits
+crates/media/     – libmpv binding, EPUB reader, download engine, AniSkip client
+crates/ui/        – GPU probe, theming, utility widgets
+```
 
 ## License
 
-MIT for Kurose code. Dantotsu is GPL-3.0 and is used only as a behavioural reference; no
-reference source is copied. Kurose ships no third-party content or site definitions.
+MIT OR Apache-2.0 (dual-licensed like the Rust project)
