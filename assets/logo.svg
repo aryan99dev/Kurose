@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="kurose-stroke" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8C7FA"/>
+      <stop offset="50%" stop-color="#C58AF9"/>
+      <stop offset="100%" stop-color="#F28B82"/>
+    </linearGradient>
+  </defs>
+  <path d="M 42 16 H 88 C 102.359 16 112 25.641 112 40 V 88 C 112 102.359 102.359 112 88 112 H 40 C 25.641 112 16 102.359 16 88 V 42" stroke="url(#kurose-stroke)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44 38 V 90" stroke="url(#kurose-stroke)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 84 40 L 54 64 L 84 88" stroke="url(#kurose-stroke)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="24" r="4.5" fill="#A8C7FA"/>
+</svg>

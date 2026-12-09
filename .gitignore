@@ -1,0 +1,12 @@
+/target
+**/*.rs.bk
+.tmp-reference/
+extensions-local/
+*.kext
+kurose.ico
+assets/generated/
+.env
+.env.*
+!/**/.env.example
+
+.tools/

@@ -1,0 +1,10 @@
+[package]
+name = "kurose-media"
+description = "Kurose playback state, progress sync, readers and download queue"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true

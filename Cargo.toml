@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/sync",
+    "crates/ext-runtime",
+    "crates/media",
+    "crates/ui",
+    "kurose",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+sha2 = "0.10"
+base64 = "0.22"
+rand = "0.8"
+rusqlite = { version = "0.32", features = ["bundled"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+kurose-core = { path = "crates/core" }
+kurose-sync = { path = "crates/sync" }
+kurose-ext-runtime = { path = "crates/ext-runtime" }
+kurose-media = { path = "crates/media" }
+kurose-ui = { path = "crates/ui" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
